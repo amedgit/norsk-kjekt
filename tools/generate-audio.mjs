@@ -217,6 +217,7 @@ if (COURSE.snakk) {
   for (const sc of COURSE.snakk.scenarios || []) {
     for (const node of Object.values(sc.nodes || {})) {
       if (node.npc) texts.add(node.npc);
+      (node.variants || []).forEach((line) => texts.add(line));
       if (node.hint) texts.add(node.hint);
     }
   }

@@ -2380,6 +2380,12 @@
     return snakkSession.scenario.nodes[snakkSession.nodeId] || null;
   }
 
+  function snakkPickLine(node) {
+    if (!node) return '';
+    var lines = [node.npc].concat(Array.isArray(node.variants) ? node.variants : []);
+    return lines[Math.floor(Math.random() * lines.length)] || node.npc || '';
+  }
+
   function snakkStars(n) {
     var out = '';
     for (var i = 1; i <= 3; i++) out += i <= n ? '★' : '☆';
@@ -2387,8 +2393,9 @@
   }
 
   function snakkSpeakCurrent() {
-    var node = snakkCurrentNode();
-    if (node && node.npc && window.TTS) window.TTS.speak(node.npc);
+    if (!snakkSession) return;
+    var line = snakkSession.currentLine || (snakkCurrentNode() && snakkCurrentNode().npc);
+    if (line && window.TTS) window.TTS.speak(line);
   }
 
   var SNAKK_SYNONYMS = {
@@ -2476,17 +2483,19 @@
     }
     snakkSession.score += 10;
     snakkSession.step += 1;
-    snakkSession.history.push({ role: 'npc', text: node.npc, translation: snakkNodeNpc(node) });
+    snakkSession.history.push({ role: 'npc', text: snakkSession.currentLine || node.npc, translation: snakkNodeNpc(node) });
     snakkSession.history.push({ role: 'user', text: text });
     snakkSession.nodeId = rule.next;
     snakkSession.error = '';
     snakkSession.showHint = false;
     snakkSession.showTranslation = false;
     var next = snakkCurrentNode();
+    snakkSession.currentLine = snakkPickLine(next);
     if (next && next.final) {
       snakkSession.completed = true;
       snakkComplete();
       snakkPaint();
+      snakkSpeakCurrent();
       sprintConfetti(true);
       sprintSfx('finish');
     } else {
@@ -2675,7 +2684,7 @@
     var result = s.completed ? snakkResultHTML() : '';
     var current = node ? '<div class="snakk-bubble npc current">' +
       '<span class="snakk-who">' + esc(s.scenario.emoji) + ' ' + esc(snakkRole(s.scenario)) + '</span>' +
-      '<div class="snakk-line">' + say(node.npc) + '<span lang="nb" dir="ltr">' + esc(node.npc) + '</span></div>' +
+      '<div class="snakk-line">' + say(s.currentLine || node.npc) + '<span lang="nb" dir="ltr">' + esc(s.currentLine || node.npc) + '</span></div>' +
       '</div>' : '';
     box.innerHTML = '<div class="snakk-chat-head"><span>' + esc(t('snakk.progress', { n: stepLabel })) + '</span>' +
       '<span class="snakk-chat-level">' + esc(s.scenario.level) + '</span></div>' +
@@ -2734,7 +2743,7 @@
     var sc = snakkScenario(id);
     if (!sc) { renderSnakkHub(); return; }
     snakkSession = {
-      scenario: sc, nodeId: sc.start, history: [], score: 0, mistakes: 0, step: 0,
+      scenario: sc, nodeId: sc.start, currentLine: snakkPickLine(sc.nodes[sc.start]), history: [], score: 0, mistakes: 0, step: 0,
       started: false, completed: false, listening: false, error: '', mode: pronSpeechSupported() ? 'mic' : 'text',
       showHint: false, showTranslation: false, stars: 0, xp: 0, awarded: false
     };

@@ -4855,6 +4855,7 @@ window.COURSE = {
         nodes: {
           greet: {
             npc: 'Hei! Hva kan jeg hjelpe deg med?',
+            variants: ['Hei! Hva kan jeg gjøre for deg?', 'Velkommen! Hva kan jeg hjelpe med?'],
             es: '¡Hola! ¿Qué puedo hacer por ti?',
             en: 'Hi! What can I get you?',
             fa: 'سلام! چه چیزی می‌توانم برایت بیاورم؟',
@@ -4872,6 +4873,7 @@ window.COURSE = {
           },
           milk: {
             npc: 'Vil du ha melk i kaffen?',
+            variants: ['Skal det være melk?', 'Ønsker du melk?'],
             es: '¿Quieres leche en el café?',
             en: 'Would you like milk in your coffee?',
             fa: 'شیر در قهوه می‌خواهی؟',
@@ -4888,6 +4890,7 @@ window.COURSE = {
           },
           tea: {
             npc: 'Vil du ha sitron eller melk i teen?',
+            variants: ['Skal det være sitron eller melk?', 'Vil du ha sitron eller melk?'],
             es: '¿Quieres limón o leche en el té?',
             en: 'Would you like lemon or milk in your tea?',
             fa: 'در چای لیمو یا شیر می‌خواهی؟',
@@ -4905,6 +4908,7 @@ window.COURSE = {
           },
           water: {
             npc: 'Vil du ha vann med gass?',
+            variants: ['Skal det være med gass?', 'Ønsker du vann med gass?'],
             es: '¿Quieres agua con gas?',
             en: 'Would you like sparkling water?',
             fa: 'آب گازدار می‌خواهی؟',
@@ -4921,6 +4925,7 @@ window.COURSE = {
           },
           size: {
             npc: 'Stor eller liten?',
+            variants: ['Stor eller liten kaffe?', 'Hvilken størrelse?'],
             es: '¿Grande o pequeño?',
             en: 'Large or small?',
             fa: 'بزرگ یا کوچک؟',
@@ -4937,6 +4942,7 @@ window.COURSE = {
           },
           food: {
             npc: 'Vil du ha noe å spise?',
+            variants: ['Skal du ha noe å spise også?', 'Vil du ha noe å spise også?'],
             es: '¿Quieres algo de comer?',
             en: 'Would you like something to eat?',
             fa: 'چیزی برای خوردن می‌خواهی؟',
@@ -4953,6 +4959,7 @@ window.COURSE = {
           },
           foodChoice: {
             npc: 'Vi har kanelsnurr og skillingsboller. Hva vil du ha?',
+            variants: ['Vi har kanelsnurr og skillingsboller. Hva frister?', 'Hva vil du ha å spise?'],
             es: 'Tenemos rollos de canela y bollos. ¿Qué quieres?',
             en: 'We have cinnamon rolls and sweet buns. What would you like?',
             fa: 'ما رول دارچینی و نان شیرین داریم. چه می‌خواهی؟',
@@ -4970,6 +4977,7 @@ window.COURSE = {
           },
           pay: {
             npc: 'Det blir 78 kroner. Betaler du med kort eller kontant?',
+            variants: ['78 kroner, takk. Kort eller kontant?', 'Det blir 78 kroner. Kort eller kontant?'],
             es: 'Son 78 coronas. ¿Pagas con tarjeta o en efectivo?',
             en: 'That will be 78 kroner. Would you like to pay by card or cash?',
             fa: '۷۸ کرون می‌شود. با کارت پرداخت می‌کنی یا نقدی؟',
@@ -4986,6 +4994,7 @@ window.COURSE = {
           },
           finish: {
             npc: 'Takk skal du ha! Ha en fin dag.',
+            variants: ['Takk! Velkommen igjen.', 'Takk skal du ha. Ha en fin dag.'],
             es: '¡Gracias! Que tengas un buen día.',
             en: 'Thank you! Have a nice day.',
             fa: 'ممنون! روز خوبی داشته باشی.',
@@ -5012,6 +5021,7 @@ window.COURSE = {
         nodes: {
           greet: {
             npc: 'Hei! Hva kan jeg hjelpe deg med?',
+            variants: ['Hei! Hva kan jeg gjøre for deg?', 'Velkommen! Hva kan jeg hjelpe med?'],
             es: '¡Hola! ¿Qué puedo hacer por ti?',
             en: 'Hello! What can I help you with?',
             fa: 'سلام! چه کمکی می‌توانم بکنم؟',
@@ -5025,6 +5035,7 @@ window.COURSE = {
           },
           fever: {
             npc: 'Har du feber?',
+            variants: ['Har du hatt feber?', 'Har du feber nå?'],
             es: '¿Tienes fiebre?',
             en: 'Do you have a fever?',
             fa: 'تب داری؟',
@@ -5041,6 +5052,7 @@ window.COURSE = {
           },
           duration: {
             npc: 'Hvor lenge har du hatt det?',
+            variants: ['Hvor lenge har du vært syk?', 'Når begynte det?'],
             es: '¿Cuánto tiempo llevas así?',
             en: 'How long have you had it?',
             fa: 'چند وقت است که این‌طوری هستی؟',
@@ -5054,6 +5066,7 @@ window.COURSE = {
           },
           advice: {
             npc: 'Du bør drikke mye vann og hvile. Trenger du en sykmelding?',
+            variants: ['Drikk mye vann og hvil. Trenger du sykmelding?', 'Du bør hvile. Trenger du en sykmelding?'],
             es: 'Deberías beber mucha agua y descansar. ¿Necesitas una baja médica?',
             en: 'You should drink plenty of water and rest. Do you need a sick note?',
             fa: 'باید آب زیاد بنوشی و استراحت کنی. گواهی بیماری لازم داری؟',
@@ -5070,6 +5083,7 @@ window.COURSE = {
           },
           finish: {
             npc: 'Greit. God bedring!',
+            variants: ['God bedring! Kom tilbake hvis det ikke blir bedre.', 'God bedring, og ta kontakt hvis det ikke går over.'],
             es: 'Bien. ¡Que te mejores!',
             en: 'Okay. Get well soon!',
             fa: 'باشه. زود خوب شو!',
@@ -5096,6 +5110,7 @@ window.COURSE = {
         nodes: {
           greet: {
             npc: 'Hei! Du ville se på leiligheten?',
+            variants: ['Hei! Kom inn. Du ville se leiligheten?', 'Velkommen! Skal du se på leiligheten?'],
             es: '¡Hola! ¿Querías ver el piso?',
             en: 'Hi! You wanted to see the flat?',
             fa: 'سلام! می‌خواستی آپارتمان را ببینی؟',
@@ -5109,6 +5124,7 @@ window.COURSE = {
           },
           rent: {
             npc: 'Leien er 12 000 kroner i måneden. Er det greit?',
+            variants: ['12 000 kroner i måneden. Hva synes du?', 'Leien er 12 000 i måneden. Er det greit?'],
             es: 'El alquiler son 12.000 coronas al mes. ¿Te parece bien?',
             en: 'The rent is 12,000 kroner a month. Is that okay?',
             fa: 'اجاره ماهی ۱۲٬۰۰۰ کرون است. خوب است؟',
@@ -5125,6 +5141,7 @@ window.COURSE = {
           },
           negotiate: {
             npc: 'Jeg kan gå ned til 11 000. Er det bedre?',
+            variants: ['11 000 er mulig. Er det bedre?', 'Jeg kan gå ned til 11 000. Bedre?'],
             es: 'Puedo bajar a 11.000. ¿Está mejor?',
             en: 'I can go down to 11,000. Is that better?',
             fa: 'می‌توانم به ۱۱٬۰۰۰ برسانم. بهتر است؟',
@@ -5141,6 +5158,7 @@ window.COURSE = {
           },
           deposit: {
             npc: 'Depositumet er tre måneders leie. Har du spørsmål?',
+            variants: ['Tre måneders depositum. Har du spørsmål?', 'Depositumet er tre måneders leie. Noen spørsmål?'],
             es: 'El depósito son tres meses de alquiler. ¿Tienes preguntas?',
             en: 'The deposit is three months’ rent. Do you have any questions?',
             fa: 'ودیعه معادل سه ماه اجاره است. سؤالی داری؟',
@@ -5157,6 +5175,7 @@ window.COURSE = {
           },
           contract: {
             npc: 'Vi kan skrive kontrakt fra neste måned. Passer det?',
+            variants: ['Kontrakten kan starte neste måned. Passer det?', 'Vi kan skrive kontrakt fra neste måned. Greit?'],
             es: 'Podemos firmar el contrato el mes que viene. ¿Te viene bien?',
             en: 'We can sign the contract next month. Does that work?',
             fa: 'می‌توانیم از ماه آینده قرارداد بنویسیم. مناسب است؟',
@@ -5173,6 +5192,7 @@ window.COURSE = {
           },
           finish: {
             npc: 'Flott! Vi snakkes.',
+            variants: ['Takk! Vi snakkes snart.', 'Vi snakkes! Ha det bra.'],
             es: '¡Genial! Hablamos.',
             en: 'Great! Talk soon.',
             fa: 'عالی! بعداً صحبت می‌کنیم.',
@@ -5199,6 +5219,7 @@ window.COURSE = {
         nodes: {
           greet: {
             npc: 'Velkommen! Kan du fortelle litt om deg selv?',
+            variants: ['Velkommen! Fortell litt om deg selv.', 'Hei og velkommen! Hvem er du?'],
             es: '¡Bienvenido! ¿Puedes contarme un poco sobre ti?',
             en: 'Welcome! Can you tell me a little about yourself?',
             fa: 'خوش آمدی! می‌توانی کمی دربارهٔ خودت بگویی؟',
@@ -5212,6 +5233,7 @@ window.COURSE = {
           },
           experience: {
             npc: 'Hvor lang erfaring har du?',
+            variants: ['Hvor mange års erfaring har du?', 'Hvor mange år har du jobbet?'],
             es: '¿Cuánta experiencia tienes?',
             en: 'How much experience do you have?',
             fa: 'چقدر تجربه داری؟',
@@ -5225,6 +5247,7 @@ window.COURSE = {
           },
           strengths: {
             npc: 'Hva er du god til?',
+            variants: ['Hva er du spesielt god til?', 'Hvilke styrker har du?'],
             es: '¿En qué eres bueno?',
             en: 'What are you good at?',
             fa: 'در چه کاری خوب هستی؟',
@@ -5238,6 +5261,7 @@ window.COURSE = {
           },
           availability: {
             npc: 'Når kan du begynne?',
+            variants: ['Når kan du starte?', 'Når kan du begynne hos oss?'],
             es: '¿Cuándo puedes empezar?',
             en: 'When can you start?',
             fa: 'کِی می‌توانی شروع کنی؟',
@@ -5251,6 +5275,7 @@ window.COURSE = {
           },
           finish: {
             npc: 'Takk for praten. Vi tar kontakt.',
+            variants: ['Takk for samtalen. Vi hører fra oss.', 'Takk for praten. Vi ringer deg.'],
             es: 'Gracias por la conversación. Nos pondremos en contacto.',
             en: 'Thank you for talking with us. We will be in touch.',
             fa: 'ممنون از گفت‌وگو. با تو تماس می‌گیریم.',
