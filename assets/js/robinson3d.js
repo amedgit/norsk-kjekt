@@ -54,6 +54,22 @@ const PLANTATION_OFFSETS = {
   sea: [-20, 0]
 };
 
+const ISLAND_ANCHORS = {
+  strand: [0, 0.9, 3.2],
+  havet: [-8, 0.4, 9],
+  palme: [4.2, 4.3, 1.8],
+  skipet: [-7, 2.5, -14],
+  ly: [3.2, 2.2, -3.2]
+};
+
+const ISLAND_OFFSETS = {
+  strand: [0, 10],
+  havet: [10, 0],
+  palme: [12, -4],
+  skipet: [0, -4],
+  ly: [14, 0]
+};
+
 const SCENES = {
   york: {
     anchors: SPOT_ANCHORS,
@@ -81,6 +97,15 @@ const SCENES = {
     camera: [10, 6.5, 14],
     lookAt: [0, 2, -3],
     build: buildPlantation
+  },
+  island: {
+    anchors: ISLAND_ANCHORS,
+    offsets: ISLAND_OFFSETS,
+    background: 0x9fd6ea,
+    fog: [34, 82],
+    camera: [13, 7.5, 16],
+    lookAt: [0, 2, -1],
+    build: buildIsland
   }
 };
 
@@ -510,6 +535,88 @@ function buildPlantation(world) {
   });
 
   return { sea, seaBase, ship };
+}
+
+function buildIsland(world) {
+  const seaGeo = new THREE.PlaneGeometry(90, 90, 34, 34);
+  seaGeo.rotateX(-Math.PI / 2);
+  const sea = new THREE.Mesh(seaGeo, mat(0x2a7591, { roughness: 0.5, metalness: 0.12 }));
+  world.add(sea);
+  const seaBase = Float32Array.from(seaGeo.attributes.position.array);
+
+  // Isla: arena, hierba y rocas
+  const sand = new THREE.Mesh(new THREE.CylinderGeometry(10, 11.2, 1.3, 18), mat(0xe6d3a3));
+  sand.position.set(0, 0.15, 0);
+  world.add(sand);
+  const grass = new THREE.Mesh(new THREE.CylinderGeometry(7.7, 8.6, 0.55, 18), mat(0x4f8a55));
+  grass.position.set(0, 0.85, 0);
+  world.add(grass);
+  [[-5, 1.1, 2.5, 1.2], [5.5, 1.1, 4, 0.9], [-3.8, 1.1, -4.8, 1.4], [6, 1.1, -2, 0.8]].forEach((r) => {
+    const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(r[3], 0), mat(0x7f8c8d));
+    rock.position.set(r[0], r[1], r[2]);
+    rock.rotation.set(0.4, r[0], 0.2);
+    world.add(rock);
+  });
+
+  // Palmeras
+  function palm(x, z, scale) {
+    const g = new THREE.Group();
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.18, 3.6 * scale, 6), mat(0x7a4d2d));
+    trunk.position.y = 1.8 * scale;
+    trunk.rotation.z = -0.08;
+    g.add(trunk);
+    for (let i = 0; i < 6; i++) {
+      const leaf = new THREE.Mesh(new THREE.ConeGeometry(0.5 * scale, 2.3 * scale, 4), mat(0x2f7d5b));
+      leaf.position.set(Math.cos(i * Math.PI / 3) * 0.8 * scale, 3.55 * scale, Math.sin(i * Math.PI / 3) * 0.8 * scale);
+      leaf.rotation.z = Math.cos(i * Math.PI / 3) * 1.15;
+      leaf.rotation.x = Math.sin(i * Math.PI / 3) * 1.15;
+      g.add(leaf);
+    }
+    g.position.set(x, 0.95, z);
+    world.add(g);
+    return g;
+  }
+  palm(4.2, 1.8, 1.05);
+  palm(-2.5, -3.5, 0.8);
+  palm(5.8, -1.2, 0.7);
+
+  // Refugio improvisado
+  const shelter = new THREE.Group();
+  addBox(shelter, 0.16, 2.1, 0.16, 0x6b3f22, -1.1, 1.05, -1);
+  addBox(shelter, 0.16, 2.1, 0.16, 0x6b3f22, 1.1, 1.05, -1);
+  const roof = addBox(shelter, 2.7, 0.14, 2.1, 0x8a5a33, 0, 1.8, -0.1);
+  roof.rotation.x = 0.22;
+  addBox(shelter, 2.3, 0.1, 0.1, 0x5d351c, 0, 1.1, 0.1);
+  shelter.position.set(3.2, 1.05, -3.2);
+  world.add(shelter);
+
+  // Restos del barco en los arrecifes
+  const wreck = new THREE.Group();
+  const hull = addBox(wreck, 3.4, 1.1, 1.4, 0x5d351c, 0, 0.6, 0);
+  hull.rotation.z = 0.18;
+  const brokenMast = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.13, 2.5, 6), mat(0x4a2f1b));
+  brokenMast.position.set(1.4, 1.4, 0);
+  brokenMast.rotation.z = -0.9;
+  wreck.add(brokenMast);
+  wreck.position.set(-7, 0.45, -14);
+  wreck.rotation.y = 0.35;
+  world.add(wreck);
+
+  // Robinson en la playa
+  const robinson = new THREE.Group();
+  addBox(robinson, 0.42, 0.8, 0.3, 0x1f4e79, 0, 0.55, 0);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 8), mat(0xf2c9a8));
+  head.position.y = 1.12;
+  robinson.add(head);
+  const hair = new THREE.Mesh(new THREE.SphereGeometry(0.19, 10, 8), mat(0x7a4d2d));
+  hair.position.y = 1.18;
+  hair.scale.set(1, 0.55, 1);
+  robinson.add(hair);
+  robinson.position.set(0, 0.95, 3.1);
+  robinson.rotation.y = -0.5;
+  world.add(robinson);
+
+  return { sea, seaBase };
 }
 
 export function mount(stage, options) {

@@ -5,7 +5,7 @@
    - navegación: red primero, con la app cacheada como respaldo offline.
    Sube CACHE_VERSION en cada despliegue para renovar los caches. */
 
-const CACHE_VERSION = 'v84';
+const CACHE_VERSION = 'v85';
 const CORE = `norsk-kjekt-core-${CACHE_VERSION}`;
 const RUNTIME = `norsk-kjekt-runtime-${CACHE_VERSION}`;
 
@@ -55,6 +55,7 @@ const PRECACHE = [
   'assets/img/robinson/ch3-06-avreise.svg',
   'assets/img/robinson/ch3-07-rolig-sjo.svg',
   'assets/img/robinson/ch3-08-storm.svg',
+  'assets/img/robinson/ch5-06-kalender.svg',
   'assets/js/consent.js',
   'assets/js/data.js',
   'assets/js/lang.js',

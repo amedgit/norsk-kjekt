@@ -4823,7 +4823,109 @@ window.COURSE = {
           }
         ]
       },
-      { id: '5', num: 5, level: 'B1', emoji: '🏝️', title: 'Alene på øya', soon: true },
+      {
+        id: '5',
+        num: 5,
+        level: 'B1',
+        emoji: '🏝️',
+        title: 'Alene på øya',
+        subtitle: 'Los primeros días en una isla desconocida',
+        intro: 'Tras el naufragio, Robinson despierta solo en una playa. Explora la isla, encuentra agua y construye un refugio. Nadie viene a rescatarlo, pero decide no rendirse.',
+        place: 'Den ukjente øya (1659)',
+        places: ['Den ukjente øya', 'Stranden', 'Skogen'],
+        paragraphs: [
+          { no: 'Jeg våknet på stranden med salt i munnen og sand i håret. Kroppen min gjorde vondt, og klærne var våte. Solen sto lavt på himmelen. Jeg så meg rundt, men det var ingen mennesker. Bare sand, steiner og trær. Skipet lå langt ute på noen svarte grunner.', es: 'Me desperté en la playa con sal en la boca y arena en el pelo. Me dolía el cuerpo y la ropa estaba mojada. El sol estaba bajo en el cielo. Miré a mi alrededor, pero no había personas. Solo arena, piedras y árboles. El barco estaba lejos, sobre unos arrecifes negros.', image: 'assets/img/robinson/ch2-05-kysten.svg', imageAlt: 'Robinson despierta solo en una playa desconocida.' },
+          { no: 'Jeg hadde en kniv, en pipe og litt tobakk. Det var alt. Ingen mat, ingen hjelp, ingen venner. Jeg ropte, men bare fuglene svarte. For første gang forsto jeg at jeg var helt alene.', es: 'Tenía un cuchillo, una pipa y un poco de tabaco. Eso era todo. No tenía comida, ni ayuda, ni amigos. Grité, pero solo respondieron los pájaros. Por primera vez entendí que estaba completamente solo.', image: 'assets/img/robinson/ch2-06-skipet.svg', imageAlt: 'Robinson mira el barco abandonado desde la playa.' },
+          { no: 'Ved lavvann gikk jeg ut mot skipet. Vannet nådde meg til brystet, men jeg kom fram. Om bord fant jeg tømmer, tau, en seilduk og litt mat. Jeg bygde en liten flåte og fraktet tingene tilbake til stranden. Det tok flere dager, men jeg hadde nå verktøy og forsyninger.', es: 'Con la marea baja fui hacia el barco. El agua me llegaba al pecho, pero llegué. A bordo encontré madera, cuerda, una vela de tela y algo de comida. Construí una pequeña balsa y llevé las cosas de vuelta a la playa. Tardé varios días, pero ya tenía herramientas y suministros.', image: 'assets/img/robinson/ch2-04-flukt.svg', imageAlt: 'Robinson lleva suministros desde el barco a la playa.' },
+          { no: 'Jeg gikk opp på en høyde og så ut over øya. Rundt meg var det bare hav. Jeg så skog, gress og noen høye palmer. Det var ingen hus, ingen røyk og ingen veier. Øya var stor nok til å leve på, men det var ingen spor etter mennesker.', es: 'Subí a una colina y miré la isla. A mi alrededor solo había mar. Vi bosque, hierba y algunas palmeras altas. No había casas, ni humo, ni caminos. La isla era lo bastante grande para vivir, pero no había rastro de personas.', image: 'assets/img/robinson/ch3-01-brasil.svg', imageAlt: 'Robinson observa la isla desde una colina.' },
+          { no: 'Jeg fant ferskvann i en liten bekk. Jeg drakk og vasket ansiktet. Så bygde jeg et enkelt ly av tømmer og seilduk, like ved en stor stein. Det var ikke et hus, men det beskyttet mot regn og vind. Om natten hørte jeg bølgene og noen dyrelyder fra skogen.', es: 'Encontré agua dulce en un pequeño arroyo. Bebí y me lavé la cara. Luego construí un refugio sencillo con madera y lona, junto a una gran piedra. No era una casa, pero protegía de la lluvia y el viento. Por la noche oía las olas y algunos sonidos de animales en el bosque.', image: 'assets/img/robinson/ch3-02-rydde.svg', imageAlt: 'Robinson construye un refugio sencillo con madera y lona.' },
+          { no: 'Jeg skar en lang stokk og satte den i sanden. Hver dag lagde jeg et merke i stokken. Søndag, mandag, tirsdag. Jeg ville vite hvor mange dager jeg hadde vært på øya. Det høres lite ut, men merket ga meg håp. Tiden gikk, og jeg var fortsatt i live.', es: 'Corté un palo largo y lo clavé en la arena. Cada día hacía una marca en el palo. Domingo, lunes, martes. Quería saber cuántos días llevaba en la isla. Parece poca cosa, pero la marca me daba esperanza. El tiempo pasaba y yo seguía vivo.', image: 'assets/img/robinson/ch5-06-kalender.svg', imageAlt: 'Robinson marca los días en un palo junto a la playa.' },
+          { no: 'Om kvelden satt jeg på stranden og så solnedgangen. Jeg tenkte på foreldrene mine, på Brasil og på alle valgene jeg hadde tatt. Jeg var redd, men jeg var ikke hjelpeløs. Jeg hadde kniv, verktøy, vann og et sted å sove. Det var nok til å begynne.', es: 'Por la noche me senté en la playa a ver la puesta de sol. Pensé en mis padres, en Brasil y en todas las decisiones que había tomado. Tenía miedo, pero no estaba indefenso. Tenía un cuchillo, herramientas, agua y un lugar donde dormir. Era suficiente para empezar.', image: 'assets/img/robinson/ch3-07-rolig-sjo.svg', imageAlt: 'Robinson contempla la puesta de sol desde la playa.' },
+          { no: 'Jeg var alene på en ukjent øy. Ingen visste hvor jeg var, og jeg visste ikke om jeg noen gang ville komme hjem. Men jeg bestemte meg for å overleve. Jeg skulle bygge, fiske, dyrke og vente. Kanskje kom det en dag et skip. Inntil da var øya hjemmet mitt.', es: 'Estaba solo en una isla desconocida. Nadie sabía dónde estaba y yo no sabía si alguna vez volvería a casa. Pero decidí sobrevivir. Iba a construir, pescar, cultivar y esperar. Quizá algún día llegara un barco. Hasta entonces, la isla era mi hogar.', image: 'assets/img/robinson/ch1-06-rolig-sjo.svg', imageAlt: 'Robinson mira el horizonte desde la isla al atardecer.' }
+        ],
+        vocab: [
+          { no: 'øy', es: 'isla', forms: 'en øy, øyer' },
+          { no: 'skog', es: 'bosque', forms: 'en skog, skoger' },
+          { no: 'ly', es: 'refugio', forms: 'et ly, ly' },
+          { no: 'tømmer', es: 'madera, timber', forms: 'et tømmer' },
+          { no: 'seilduk', es: 'lona, vela de tela', forms: 'en seilduk, seilduker' },
+          { no: 'kniv', es: 'cuchillo', forms: 'en kniv, kniver' },
+          { no: 'fugl', es: 'pájaro', forms: 'en fugl, fugler' },
+          { no: 'dyr', es: 'animal', forms: 'et dyr, dyr' },
+          { no: 'spor', es: 'huella, rastro', forms: 'et spor, spor' },
+          { no: 'redd', es: 'asustado, con miedo' },
+          { no: 'hytte', es: 'cabaña', forms: 'en hytte, hytter' },
+          { no: 'solnedgang', es: 'puesta de sol', forms: 'en solnedgang, solnedganger' },
+          { no: 'alene', es: 'solo, sola' },
+          { no: 'forsyninger', es: 'suministros', forms: 'forsyninger' },
+          { no: 'verktøy', es: 'herramienta', forms: 'et verktøy, verktøy' }
+        ],
+        grammar: {
+          title: 'Først, så, etterpå og til slutt',
+          es: 'Para contar una secuencia se usan conectores de orden: Først gikk jeg langs stranden. Så fant jeg ferskvann. Etterpå bygde jeg et lite ly. Til slutt sov jeg under et tre. «Først» abre la secuencia, «så» y «etterpå» añaden pasos y «til slutt» presenta el último. Si el conector abre la frase, el verbo conjugado sigue en segunda posición: Først gikk jeg...',
+          examples: [
+            { no: 'Først gikk jeg langs stranden.', es: 'Primero caminé por la playa.' },
+            { no: 'Så fant jeg ferskvann.', es: 'Después encontré agua dulce.' },
+            { no: 'Til slutt sov jeg under et tre.', es: 'Al final dormí bajo un árbol.' }
+          ]
+        },
+        scene: {
+          id: 'island',
+          title: 'Den ukjente øya, 1659',
+          intro: 'Explora la isla: la playa, el mar, las palmeras, el barco y el refugio.',
+          hotspots: [
+            { id: 'strand', no: 'stranden', es: 'la playa', spot: 'strand' },
+            { id: 'hav', no: 'havet', es: 'el mar', spot: 'havet' },
+            { id: 'palme', no: 'palmen', es: 'la palmera', spot: 'palme' },
+            { id: 'skip', no: 'skipet', es: 'el barco', spot: 'skipet' },
+            { id: 'ly', no: 'lyet', es: 'el refugio', spot: 'ly' }
+          ]
+        },
+        exercises: [
+          {
+            type: 'mcq',
+            prompt: '¿Qué encontró Robinson primero en la isla?',
+            options: ['Agua dulce', 'Una casa', 'Personas', 'Un camino'],
+            answer: 0,
+            audio: 'Jeg fant ferskvann i en liten bekk.',
+            explain: 'El texto dice que encontró ferskvann en un arroyo.'
+          },
+          {
+            type: 'gap',
+            prompt: 'Completa la frase:',
+            sentence: 'Først ___ jeg langs stranden.',
+            answers: ['gikk'],
+            bank: ['gikk', 'går', 'gått'],
+            es: 'Primero caminé por la playa.',
+            explain: '«Først» pide la secuencia en pasado: «gikk» es el pretérito de «å gå».'
+          },
+          {
+            type: 'order',
+            prompt: 'Ordena la frase:',
+            words: ['Til', 'slutt', 'bygde', 'jeg', 'et', 'lite', 'ly.'],
+            es: 'Al final construí un pequeño refugio.',
+            explain: '«Til slutt» indica el último paso de la secuencia.'
+          },
+          {
+            type: 'listen',
+            audio: 'Jeg var alene, men jeg var ikke uten håp.',
+            es: 'Estaba solo, pero no estaba sin esperanza.',
+            explain: '«Uten håp» = sin esperanza. «Alene» = solo.'
+          },
+          {
+            type: 'match',
+            prompt: 'Empareja el vocabulario del capítulo:',
+            pairs: [
+              { a: 'øy', b: 'isla' },
+              { a: 'skog', b: 'bosque' },
+              { a: 'ly', b: 'refugio' },
+              { a: 'tømmer', b: 'madera' },
+              { a: 'spor', b: 'huella' }
+            ],
+            explain: 'Cinco palabras clave del quinto capítulo.'
+          }
+        ]
+      },
       { id: '6', num: 6, level: 'B1', emoji: '🪓', title: 'Det første året', soon: true },
       { id: '7', num: 7, level: 'B1', emoji: '🛖', title: 'Huset ved havet', soon: true },
       { id: '8', num: 8, level: 'B1', emoji: '🐐', title: 'Geiter og korn', soon: true },
