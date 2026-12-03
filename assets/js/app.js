@@ -64,7 +64,7 @@
   var KEY = 'norsk-kjekt-v1';
 
   function defaults() {
-    return { lessons: {}, fun: {}, exams: {}, dialogues: {}, body: {}, core: { known: {}, packs: {} }, stories: { chapters: {} }, robinson: { chapters: {} }, a0: { best: 0, total: 0, at: 0 }, grammar: { topics: {} }, verbos: { known: {}, best: { best: 0, total: 0, at: 0 }, packs: {} }, games: { dagensOrd: { date: '', guesses: [], status: 'playing', played: 0, wins: 0, streak: 0, best: 0, lastWin: '', distribution: [0, 0, 0, 0, 0, 0] }, hukommelse: { easy: { played: 0, bestMoves: 0, bestTime: 0 }, medium: { played: 0, bestMoves: 0, bestTime: 0 }, hard: { played: 0, bestMoves: 0, bestTime: 0 } }, kryssord: { solved: 0 } }, daily: { date: '', xp: 0, goal: 100 }, weekly: { week: '', xp: 0, cards: 0, claimed: {} }, pron: { best: {}, rewarded: {} }, sprint: { stars: {}, best: {}, played: 0, daily: { date: '', best: 0, done: false } }, kort: { custom: [] }, snakk: { best: {}, played: 0 }, xp: 0, days: {}, review: [], srs: {}, version: 1 };
+    return { lessons: {}, fun: {}, exams: {}, dialogues: {}, body: {}, core: { known: {}, packs: {} }, stories: { chapters: {} }, robinson: { chapters: {} }, a0: { best: 0, total: 0, at: 0 }, grammar: { topics: {} }, verbos: { known: {}, best: { best: 0, total: 0, at: 0 }, packs: {} }, games: { dagensOrd: { date: '', guesses: [], status: 'playing', played: 0, wins: 0, streak: 0, best: 0, lastWin: '', distribution: [0, 0, 0, 0, 0, 0] }, hukommelse: { easy: { played: 0, bestMoves: 0, bestTime: 0 }, medium: { played: 0, bestMoves: 0, bestTime: 0 }, hard: { played: 0, bestMoves: 0, bestTime: 0 } }, kryssord: { solved: 0 } }, daily: { date: '', xp: 0, goal: 100 }, weekly: { week: '', xp: 0, cards: 0, claimed: {} }, pron: { best: {}, rewarded: {} }, sprint: { stars: {}, best: {}, played: 0, daily: { date: '', best: 0, done: false } }, kort: { custom: [] }, snakk: { best: {}, played: 0 }, frases: { played: 0, correct: 0 }, xp: 0, days: {}, review: [], srs: {}, version: 1 };
   }
 
   var state = (function load() {
@@ -217,6 +217,7 @@
         sprint: raw.sprint && typeof raw.sprint === 'object' ? raw.sprint : d.sprint,
         kort: raw.kort && typeof raw.kort === 'object' ? raw.kort : d.kort,
         snakk: raw.snakk && typeof raw.snakk === 'object' ? raw.snakk : d.snakk,
+        frases: raw.frases && typeof raw.frases === 'object' ? raw.frases : d.frases,
         days: raw.days && typeof raw.days === 'object' ? raw.days : d.days,
         review: Array.isArray(raw.review) ? raw.review.filter(function (s) { return typeof s === 'string'; }) : d.review,
         version: 1
@@ -232,6 +233,7 @@
   ensureSprint();
   ensureKort();
   ensureSnakk();
+  ensureFrases();
 
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* modo privado */ }
@@ -313,6 +315,12 @@
     state.snakk = state.snakk && typeof state.snakk === 'object' ? state.snakk : { best: {}, played: 0 };
     state.snakk.best = state.snakk.best && typeof state.snakk.best === 'object' ? state.snakk.best : {};
     state.snakk.played = Number(state.snakk.played) || 0;
+  }
+
+  function ensureFrases() {
+    state.frases = state.frases && typeof state.frases === 'object' ? state.frases : { played: 0, correct: 0 };
+    state.frases.played = Number(state.frases.played) || 0;
+    state.frases.correct = Number(state.frases.correct) || 0;
   }
 
   function addXp(n) {
@@ -2786,6 +2794,306 @@
       }).join('') +
       '</div>' +
       '<p class="snakk-more">' + esc(t('snakk.moreSoon')) + '</p>';
+  }
+
+  /* =======================================================
+     Frasebank: ejercicios generados a partir de frases reales
+     ======================================================= */
+
+  var fraseCache = null;
+  var fraseUi = { level: 'all', source: 'all', search: '', limit: 40 };
+
+  function frasePool() {
+    if (fraseCache) return fraseCache;
+    var out = [];
+    var seen = {};
+    function add(no, es, source, level, id) {
+      no = String(no || '').trim();
+      es = String(es || '').trim();
+      if (!no || !es) return;
+      var words = no.split(/\s+/);
+      if (words.length < 2 || words.length > 14 || no.length > 100 || es.length > 170) return;
+      var key = pronNorm(no);
+      if (!key || seen[key]) return;
+      seen[key] = true;
+      out.push({ id: id || source + '-' + out.length, no: no, es: es, source: source, level: level || 'A2' });
+    }
+    if (A0 && A0.phrases) {
+      A0.phrases.forEach(function (p, i) { add(p.no, p.es, 'a0', 'A0', 'a0-' + i); });
+    }
+    LESSONS.forEach(function (l) {
+      (l.phrases || []).forEach(function (p, i) { add(p.no, p.es, 'lessons', l.level, l.id + '-' + i); });
+      if (l.grammar && l.grammar.examples) {
+        l.grammar.examples.forEach(function (e, i) { add(e.no, e.es, 'grammar', l.level, l.id + '-g' + i); });
+      }
+    });
+    (GRAMMAR.topics || []).forEach(function (topic) {
+      (topic.examples || []).forEach(function (e, i) { add(e.no, e.es, 'grammar', topic.level, topic.id + '-' + i); });
+    });
+    DIALOGUES.forEach(function (d) {
+      (d.lines || []).forEach(function (l, i) { add(l.no, l.es, 'dialogues', d.level, d.id + '-l' + i); });
+      (d.phrases || []).forEach(function (p, i) { add(p.no, p.es, 'dialogues', d.level, d.id + '-p' + i); });
+    });
+    CHATS.forEach(function (c) {
+      (c.messages || []).forEach(function (m, i) { add(m.no, m.es, 'chats', c.level || 'A2', c.id + '-m' + i); });
+    });
+    VERBOS.items.forEach(function (v) {
+      if (v.example && v.exampleEs) add(v.example, v.exampleEs, 'verbs', v.level || 'A2', 'verb-' + v.id);
+    });
+    (COURSE.colloquial || []).forEach(function (c, i) {
+      (c.example || []).forEach(function (e, j) { add(e.no, e.es, 'colloquial', 'B1', 'col-' + i + '-' + j); });
+    });
+    (BODY.phrases || []).forEach(function (p, i) { add(p.no, p.es, 'body', 'A2', 'body-p' + i); });
+    (BODY.scenarios || []).forEach(function (sc, i) {
+      (sc.lines || []).forEach(function (l, j) { add(l.no, l.es, 'body', 'B1', 'body-s' + i + '-' + j); });
+    });
+    fraseCache = out;
+    return out;
+  }
+
+  function fraseSourceLabel(source) {
+    return t('frases.source.' + source);
+  }
+
+  function fraseLevels() {
+    var order = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+    var levels = [];
+    frasePool().forEach(function (p) {
+      if (levels.indexOf(p.level) === -1) levels.push(p.level);
+    });
+    return levels.sort(function (a, b) {
+      var ia = order.indexOf(a);
+      var ib = order.indexOf(b);
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    });
+  }
+
+  function fraseSources() {
+    var out = [];
+    frasePool().forEach(function (p) { if (out.indexOf(p.source) === -1) out.push(p.source); });
+    return out;
+  }
+
+  function fraseFiltered() {
+    var search = pronNorm(fraseUi.search);
+    return frasePool().filter(function (p) {
+      if (fraseUi.level !== 'all' && p.level !== fraseUi.level) return false;
+      if (fraseUi.source !== 'all' && p.source !== fraseUi.source) return false;
+      if (search && pronNorm(p.no + ' ' + p.es).indexOf(search) === -1) return false;
+      return true;
+    });
+  }
+
+  function fraseListHTML(list) {
+    var shown = list.slice(0, fraseUi.limit);
+    if (!shown.length) return '<p class="frases-empty">' + esc(t('frases.empty')) + '</p>';
+    return shown.map(function (p) {
+      return '<div class="frase-row">' +
+        '<div class="frase-row-main"><span class="frase-meta">' + esc(fraseSourceLabel(p.source)) + ' · ' + esc(p.level) + '</span>' +
+        '<p class="frase-no" lang="nb" dir="ltr">' + esc(p.no) + '</p>' +
+        '<p class="frase-es">' + esc(p.es) + '</p></div>' +
+        say(p.no) +
+        '</div>';
+    }).join('');
+  }
+
+  function frasePaint() {
+    var list = fraseFiltered();
+    var count = document.getElementById('frases-count');
+    var listEl = document.getElementById('frases-list');
+    var more = document.getElementById('frases-more');
+    var start = document.getElementById('frases-start');
+    if (count) count.textContent = t('frases.available', { n: list.length });
+    if (listEl) listEl.innerHTML = fraseListHTML(list);
+    if (more) more.hidden = list.length <= fraseUi.limit;
+    if (start) start.disabled = !list.length;
+    document.querySelectorAll('[data-frase-level]').forEach(function (b) {
+      var on = b.getAttribute('data-frase-level') === fraseUi.level;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-frase-source]').forEach(function (b) {
+      var on = b.getAttribute('data-frase-source') === fraseUi.source;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function fraseGapItem(phrase, pool) {
+    var words = phrase.no.split(/\s+/);
+    var candidates = [];
+    words.forEach(function (w, i) {
+      if (i > 0 && w.replace(/[^\p{L}æøåÆØÅ]/gu, '').length >= 3) candidates.push(i);
+    });
+    if (!candidates.length) return null;
+    var index = candidates[Math.floor(Math.random() * candidates.length)];
+    var answer = words[index];
+    var distractors = [];
+    pool.forEach(function (p) {
+      p.no.split(/\s+/).forEach(function (w) {
+        if (w !== answer && distractors.indexOf(w) === -1 && w.length > 2) distractors.push(w);
+      });
+    });
+    distractors = shuffle(distractors).slice(0, 3);
+    var bank = shuffle([answer].concat(distractors));
+    return {
+      type: 'gap',
+      prompt: t('frases.gapPrompt'),
+      sentence: words.map(function (w, i) { return i === index ? '___' : w; }).join(' '),
+      answers: [answer],
+      bank: bank,
+      es: phrase.es
+    };
+  }
+
+  function fraseMcqItem(phrase, pool) {
+    var options = [phrase.es];
+    var candidates = pool.map(function (p) { return p.es; }).filter(function (es) {
+      return es !== phrase.es && options.indexOf(es) === -1;
+    });
+    shuffle(candidates).slice(0, 3).forEach(function (es) { options.push(es); });
+    if (options.length < 2) return null;
+    var answer = options.indexOf(phrase.es);
+    options = shuffle(options);
+    answer = options.indexOf(phrase.es);
+    return {
+      type: 'mcq',
+      prompt: t('frases.mcqPrompt'),
+      options: options,
+      answer: answer,
+      audio: phrase.no,
+      es: phrase.es,
+      explain: t('frases.mcqExplain')
+    };
+  }
+
+  function fraseBuildSession(pool, count) {
+    var picks = shuffle(pool).slice(0, count || 10);
+    var items = [];
+    picks.forEach(function (phrase, i) {
+      var item;
+      if (i % 3 === 0) {
+        item = {
+          type: 'order',
+          prompt: t('frases.orderPrompt'),
+          words: phrase.no.split(/\s+/),
+          es: phrase.es
+        };
+      } else if (i % 3 === 1) {
+        item = fraseGapItem(phrase, pool);
+      } else {
+        item = fraseMcqItem(phrase, pool);
+      }
+      if (!item) {
+        item = {
+          type: 'mcq',
+          prompt: t('frases.mcqPrompt'),
+          options: [phrase.es].concat(pool.filter(function (p) { return p.es !== phrase.es; }).slice(0, 3).map(function (p) { return p.es; })),
+          answer: 0,
+          audio: phrase.no,
+          es: phrase.es,
+          explain: t('frases.mcqExplain')
+        };
+      }
+      if (item.type === 'mcq') item.answer = item.options.indexOf(phrase.es);
+      items.push(item);
+    });
+    return items;
+  }
+
+  function fraseStartSession() {
+    var pool = fraseFiltered();
+    if (!pool.length) return;
+    var mount = document.getElementById('frases-practice');
+    if (!mount) return;
+    mount.hidden = false;
+    var items = fraseBuildSession(pool, 10);
+    runExercises(mount, items, {
+      label: t('frases.practiceLabel'),
+      onDone: function (res) {
+        ensureFrases();
+        state.frases.played += 1;
+        state.frases.correct += res.correct;
+        addXp(res.correct * 5);
+        markDay();
+        save();
+        refreshHud();
+        var stats = document.getElementById('frases-stats');
+        if (stats) stats.textContent = t('frases.stats', { n: state.frases.correct });
+        mount.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+    mount.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function renderFrases() {
+    ensureFrases();
+    var pool = frasePool();
+    var levels = fraseLevels();
+    var sources = fraseSources();
+    var levelBtns = '<button type="button" data-frase-level="all">' + esc(t('frases.all')) + '</button>' +
+      levels.map(function (lv) {
+        return '<button type="button" data-frase-level="' + esc(lv) + '">' + esc(lv) + '</button>';
+      }).join('');
+    var sourceBtns = '<button type="button" data-frase-source="all">' + esc(t('frases.all')) + '</button>' +
+      sources.map(function (source) {
+        return '<button type="button" data-frase-source="' + esc(source) + '">' + esc(fraseSourceLabel(source)) + '</button>';
+      }).join('');
+    app.innerHTML =
+      '<div class="crumbs"><a href="#/">' + esc(t('crumb.home')) + '</a> <span>›</span> <span>' + esc(t('frases.title')) + '</span></div>' +
+      '<section class="frases-hero"><div><span class="eyebrow">' + esc(t('frases.eyebrow')) + '</span>' +
+      '<h1>' + esc(t('frases.title')) + '</h1><p>' + esc(t('frases.intro')) + '</p>' +
+      '<div class="frases-badges"><span>💬 ' + esc(t('frases.available', { n: pool.length })) + '</span>' +
+      '<span>📚 ' + esc(t('frases.sources', { n: sources.length })) + '</span>' +
+      '<span id="frases-stats">' + esc(t('frases.stats', { n: state.frases.correct })) + '</span></div></div>' +
+      '<div class="frases-hero-emoji" aria-hidden="true">🗣️</div></section>' +
+      '<section class="card frases-controls">' +
+      '<div class="frases-filter-group"><span class="frases-filter-label">' + esc(t('frases.level')) + '</span><div class="frases-chips" id="frases-levels">' + levelBtns + '</div></div>' +
+      '<div class="frases-filter-group"><span class="frases-filter-label">' + esc(t('frases.source')) + '</span><div class="frases-chips" id="frases-sources">' + sourceBtns + '</div></div>' +
+      '<label class="frases-search"><span>' + esc(t('frases.searchLabel')) + '</span><input id="frases-search" type="search" autocomplete="off" placeholder="' + esc(t('frases.searchPlaceholder')) + '"></label>' +
+      '</section>' +
+      '<div class="frases-run"><div><b id="frases-count"></b><small>' + esc(t('frases.runHint')) + '</small></div>' +
+      '<button type="button" class="btn primary" id="frases-start">' + esc(t('frases.run10')) + ' →</button></div>' +
+      '<section class="card frases-practice" id="frases-practice" hidden></section>' +
+      '<section class="card frases-list-card"><div id="frases-list"></div><button type="button" class="btn ghost" id="frases-more">' + esc(t('frases.showMore')) + '</button></section>';
+    var search = document.getElementById('frases-search');
+    if (search) {
+      search.addEventListener('input', function () {
+        fraseUi.search = search.value;
+        fraseUi.limit = 40;
+        frasePaint();
+      });
+    }
+    var levelsBox = document.getElementById('frases-levels');
+    if (levelsBox) {
+      levelsBox.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-frase-level]');
+        if (!b) return;
+        fraseUi.level = b.getAttribute('data-frase-level');
+        fraseUi.limit = 40;
+        frasePaint();
+      });
+    }
+    var sourcesBox = document.getElementById('frases-sources');
+    if (sourcesBox) {
+      sourcesBox.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-frase-source]');
+        if (!b) return;
+        fraseUi.source = b.getAttribute('data-frase-source');
+        fraseUi.limit = 40;
+        frasePaint();
+      });
+    }
+    var more = document.getElementById('frases-more');
+    if (more) {
+      more.addEventListener('click', function () {
+        fraseUi.limit += 40;
+        frasePaint();
+      });
+    }
+    var start = document.getElementById('frases-start');
+    if (start) start.addEventListener('click', fraseStartSession);
+    frasePaint();
   }
 
   /* =======================================================
@@ -6567,6 +6875,15 @@
       '<span class="practice-arrow" aria-hidden="true">→</span></a>';
   }
 
+  function frasesHomeBanner() {
+    var n = frasePool().length;
+    return '<section class="frases-banner">' +
+      '<div class="frases-banner-icon" aria-hidden="true">💬</div>' +
+      '<div class="frases-banner-copy"><span class="eyebrow">' + esc(t('frases.eyebrow')) + '</span>' +
+      '<h2>' + esc(t('frases.bannerTitle')) + '</h2><p>' + esc(t('frases.bannerText')) + '</p></div>' +
+      '<div class="frases-banner-side"><span>🗣️ ' + n + '</span><a class="btn primary" href="#/frases">' + esc(t('frases.open')) + '</a></div></section>';
+  }
+
   function renderHome() {
     var done = completedCount();
     var total = LESSONS.length;
@@ -6617,6 +6934,7 @@
       dailyPlanHTML() +
       weeklyMissionsHTML() +
       sprintHomeBanner() +
+      frasesHomeBanner() +
 
       '<h2 class="section-title">' + esc(t('home.exploreTitle')) + ' <span>' + esc(t('home.exploreSub')) + '</span></h2>' +
       '<div class="practice-strip">' +
@@ -8764,6 +9082,7 @@
         : name === 'pronunciacion' ? 'pron'
         : name === 'kort' ? 'kort'
         : name === 'snakk' ? 'snakk'
+        : name === 'frases' ? 'frases'
         : name === 'historien' ? 'stories'
         : name === 'robinson' ? 'robinson'
         : name === 'a0' ? 'a0'
@@ -8786,7 +9105,7 @@
     }
     var moreToggle = document.querySelector('.nav-more-toggle');
     if (moreToggle) {
-      moreToggle.classList.toggle('active', ['a0', 'body', 'fun', 'exam', 'colloquial', 'review', 'games', 'verbos', 'flashcards', 'pron', 'kort', 'snakk', 'robinson'].indexOf(active) > -1);
+      moreToggle.classList.toggle('active', ['a0', 'body', 'fun', 'exam', 'colloquial', 'review', 'games', 'verbos', 'flashcards', 'pron', 'kort', 'snakk', 'frases', 'robinson'].indexOf(active) > -1);
     }
     var navMoreMenu = document.querySelector('.nav-more-menu');
     if (navMoreMenu) {
@@ -8848,6 +9167,8 @@
     } else if (name === 'snakk') {
       if (arg) renderSnakkScenario(arg);
       else renderSnakkHub();
+    } else if (name === 'frases') {
+      renderFrases();
     } else if (name === 'pronunciacion') {
       renderPronunciation();
     } else if (name === 'a0') {

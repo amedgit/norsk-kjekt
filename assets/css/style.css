@@ -3832,3 +3832,111 @@ html[data-theme="sepia"] .snakk-modes button.active { background: #d18a3b; borde
 @media (prefers-reduced-motion: reduce) {
   .snakk-mic, .snakk-progress > i, .snakk-scenario, .snakk-banner { transition: none !important; animation: none !important; }
 }
+
+/* ---------------- Frasebank ---------------- */
+
+.frases-hero {
+  position: relative; overflow: hidden;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem;
+  padding: clamp(1.4rem, 3.6vw, 2.3rem);
+  border-radius: 24px; color: #fff;
+  background:
+    radial-gradient(circle at 86% 8%, rgba(56, 214, 230, .22), transparent 36%),
+    radial-gradient(circle at 8% 100%, rgba(124, 92, 255, .16), transparent 38%),
+    linear-gradient(135deg, #0b2333, #123b52 55%, #26437a);
+  border: 1px solid rgba(56, 214, 230, .25);
+  box-shadow: 0 26px 60px -36px rgba(6, 20, 38, .8);
+}
+.frases-hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, .14) 1px, transparent 1px);
+  background-size: 24px 24px; opacity: .12;
+}
+.frases-hero > * { position: relative; z-index: 1; }
+.frases-hero .eyebrow { background: rgba(56, 214, 230, .12); color: #8fe7f2; border: 1px solid rgba(56, 214, 230, .25); }
+.frases-hero h1 { color: #fff; font-size: clamp(2rem, 4.6vw, 3rem); letter-spacing: -.045em; margin: .1rem 0 .4rem; }
+.frases-hero p { color: rgba(255, 255, 255, .72); font-size: .9rem; max-width: 62ch; }
+.frases-hero-emoji { font-size: clamp(3rem, 9vw, 5rem); line-height: 1; filter: drop-shadow(0 14px 24px rgba(0, 0, 0, .35)); }
+.frases-badges { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .9rem; }
+.frases-badges span {
+  border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .06);
+  border-radius: 999px; padding: .28rem .6rem; font-size: .72rem; font-weight: 650;
+}
+.frases-controls { margin-top: 1rem; }
+.frases-filter-group { display: flex; align-items: flex-start; gap: .6rem; margin-bottom: .65rem; }
+.frases-filter-label { color: var(--muted); font-size: .72rem; font-weight: 800; padding-top: .28rem; white-space: nowrap; }
+.frases-chips { display: flex; flex-wrap: wrap; gap: .3rem; }
+.frases-chips button {
+  border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+  border-radius: 999px; padding: .28rem .6rem; font: inherit;
+  font-size: .72rem; font-weight: 700; cursor: pointer;
+}
+.frases-chips button:hover { border-color: #38d6e6; color: var(--ink); }
+.frases-chips button.active { background: #38d6e6; border-color: #38d6e6; color: #061426; }
+html[data-theme="sepia"] .frases-chips button.active { background: #12855a; border-color: #12855a; color: #fff; }
+.frases-search { display: flex; align-items: center; gap: .6rem; margin-top: .25rem; }
+.frases-search span { color: var(--muted); font-size: .72rem; font-weight: 800; }
+.frases-search input {
+  flex: 1 1 auto; min-width: 0; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--bg); color: var(--ink); font: inherit; font-size: .84rem;
+  padding: .5rem .65rem; outline: none;
+}
+.frases-search input:focus { border-color: #38d6e6; box-shadow: 0 0 0 3px rgba(56, 214, 230, .12); }
+.frases-run {
+  display: flex; align-items: center; justify-content: space-between; gap: .8rem;
+  margin: 1rem 0; padding: .85rem 1rem; border-radius: 16px;
+  background: var(--card); border: 1px solid var(--line);
+  box-shadow: 0 1px 2px rgba(16, 28, 51, .04);
+}
+.frases-run div { display: flex; flex-direction: column; min-width: 0; }
+.frases-run b { font-size: .92rem; }
+.frases-run small { color: var(--muted); font-size: .75rem; }
+.frases-run .btn { flex: 0 0 auto; }
+.frases-practice { margin-bottom: 1rem; }
+.frases-list-card { padding-bottom: .5rem; }
+#frases-list { max-height: 560px; overflow-y: auto; padding-inline-end: .25rem; }
+.frase-row {
+  display: flex; align-items: center; gap: .6rem;
+  padding: .55rem .2rem; border-bottom: 1px solid var(--line);
+}
+.frase-row:last-child { border-bottom: 0; }
+.frase-row-main { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; }
+.frase-meta { color: var(--muted); font-size: .62rem; font-weight: 750; text-transform: uppercase; letter-spacing: .04em; }
+.frase-no { font-size: .86rem; font-weight: 750; line-height: 1.3; }
+.frase-es { color: var(--muted); font-size: .76rem; line-height: 1.35; }
+.frase-row .say { flex: 0 0 auto; width: 1.7rem; height: 1.7rem; font-size: .75rem; }
+.frases-empty { color: var(--muted); font-size: .85rem; padding: .8rem 0; }
+#frases-more { margin-top: .65rem; }
+.frases-banner {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; gap: .8rem; flex-wrap: wrap;
+  margin-top: 1rem; padding: .9rem 1rem; border-radius: 18px; color: #fff;
+  background:
+    radial-gradient(circle at 90% 8%, rgba(56, 214, 230, .2), transparent 35%),
+    linear-gradient(135deg, #0d2a3d, #19445c 60%, #2b3f73);
+  border: 1px solid rgba(56, 214, 230, .24);
+}
+.frases-banner > * { position: relative; z-index: 1; }
+.frases-banner-icon {
+  display: grid; place-items: center; width: 2.8rem; height: 2.8rem;
+  border-radius: 12px; background: rgba(56, 214, 230, .13); font-size: 1.3rem;
+}
+.frases-banner-copy { display: flex; flex-direction: column; min-width: 0; flex: 1 1 220px; }
+.frases-banner-copy .eyebrow { background: rgba(56, 214, 230, .12); color: #8fe7f2; border: 1px solid rgba(56, 214, 230, .24); }
+.frases-banner-copy h2 { font-size: 1.05rem; margin: .1rem 0 .1rem; }
+.frases-banner-copy p { color: rgba(255, 255, 255, .65); font-size: .76rem; }
+.frases-banner-side { display: flex; align-items: center; gap: .55rem; margin-inline-start: auto; }
+.frases-banner-side > span { color: #8fe7f2; font-size: .75rem; font-weight: 750; white-space: nowrap; }
+
+@media (max-width: 700px) {
+  .frases-hero { align-items: flex-start; flex-direction: column; }
+  .frases-hero-emoji { font-size: 3.2rem; }
+  .frases-filter-group { flex-direction: column; gap: .25rem; }
+  .frases-filter-label { padding-top: 0; }
+  .frases-run { align-items: flex-start; flex-direction: column; }
+  .frases-run .btn { width: 100%; }
+  .frases-banner-side { margin-inline-start: 0; width: 100%; justify-content: space-between; }
+  .frases-search { align-items: flex-start; flex-direction: column; gap: .25rem; }
+  .frases-search input { width: 100%; }
+  #frases-list { max-height: 480px; }
+}
