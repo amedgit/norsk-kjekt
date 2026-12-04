@@ -3356,6 +3356,7 @@ window.FA_STRINGS = {
   "Los conocemos.": "ما آن‌ها را می‌شناسیم.",
   "Como objeto se usa «ham», no «han».": "به‌عنوان مفعول «ham» به کار می‌رود، نه «han».",
   "Completa con el pronombre objeto.": "با ضمیر مفعولی کامل کن.",
+  "Completa con el pronombre de «ella»:": "با ضمیر «او» (مؤنث) کامل کن:",
   "«Du» es sujeto; «deg» es objeto.": "«Du» فاعل است؛ «deg» مفعول.",
   "Te llamo mañana.": "فردا به تو زنگ می‌زنم.",
   "El pronombre objeto va después del verbo.": "ضمیر مفعولی بعد از فعل می‌آید.",

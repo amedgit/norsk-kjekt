@@ -3356,6 +3356,7 @@ window.EN_STRINGS = {
   "Los conocemos.": "We know them.",
   "Como objeto se usa «ham», no «han».": "As an object, «ham» is used, not «han».",
   "Completa con el pronombre objeto.": "Complete with the object pronoun.",
+  "Completa con el pronombre de «ella»:": "Complete with the pronoun for «she»:",
   "«Du» es sujeto; «deg» es objeto.": "«Du» is subject; «deg» is object.",
   "Te llamo mañana.": "I will call you tomorrow.",
   "El pronombre objeto va después del verbo.": "The object pronoun comes after the verb.",

@@ -33,8 +33,8 @@
   var UI = {
     es: {
       'meta.title': 'Norsk Kjekt — curso de noruego gratis para hispanohablantes A0–C2',
-      'meta.description': 'Curso de noruego bokmål para hispanohablantes en Noruega y España: 15 lecciones, 727 ejercicios, 900 palabras, 200 verbos, pronunciación y simulacros Norskprøve. Gratis y sin registro.',
-      'meta.ogDescription': '15 lecciones de bokmål para hispanohablantes en Noruega y España, 727 ejercicios, 900 palabras, 200 verbos, pronunciación y 4 simulacros de Norskprøve. Sin registro.',
+      'meta.description': 'Curso de noruego bokmål para hispanohablantes en Noruega y España: 15 lecciones, 547 ejercicios, 900 palabras, 200 verbos, pronunciación y simulacros Norskprøve. Gratis y sin registro.',
+      'meta.ogDescription': '15 lecciones de bokmål para hispanohablantes en Noruega y España, 547 ejercicios, 900 palabras, 200 verbos, pronunciación y 4 simulacros de Norskprøve. Sin registro.',
       'meta.ogAlt': 'Norsk Kjekt: curso de noruego para hispanohablantes',
       'skip': 'Saltar al contenido',
       'nav.primary': 'Principal',
@@ -513,7 +513,7 @@
       'grammar.examples': 'Ejemplos',
       'grammar.mistake': 'Error típico',
       'grammar.practice': 'Practica',
-      'grammar.extraNote': '12 ejercicios extra por tema: ordenar, completar, elegir, corregir, traducir y memoria.',
+      'grammar.extraNote': '8 ejercicios nuevos por tema, escritos a mano y con formatos distintos.',
       'grammar.extraExplain': 'Frase de ejemplo del tema.',
       'grammar.practiceTitle': 'Práctica de gramática',
       'grammar.practiceIntro': '20 ejercicios sorpresa de los 30 temas: ordena, completa, elige, corrige, traduce y juega de memoria.',
@@ -1248,8 +1248,8 @@
 
     en: {
       'meta.title': 'Norsk Kjekt — free Norwegian course for English speakers A0–C2',
-      'meta.description': 'Free Norwegian bokmål course for English speakers in Norway and abroad: 15 lessons, 727 exercises, 900 words, 200 verbs, pronunciation and Norskprøve mock exams. No sign-up.',
-      'meta.ogDescription': '15 bokmål lessons for English speakers in Norway and abroad, 727 exercises, 900 words, 200 verbs, pronunciation and 4 Norskprøve mock exams. No sign-up.',
+      'meta.description': 'Free Norwegian bokmål course for English speakers in Norway and abroad: 15 lessons, 547 exercises, 900 words, 200 verbs, pronunciation and Norskprøve mock exams. No sign-up.',
+      'meta.ogDescription': '15 bokmål lessons for English speakers in Norway and abroad, 547 exercises, 900 words, 200 verbs, pronunciation and 4 Norskprøve mock exams. No sign-up.',
       'meta.ogAlt': 'Norsk Kjekt: a free Norwegian course for English speakers',
       'skip': 'Skip to content',
       'nav.primary': 'Main',
@@ -1728,7 +1728,7 @@
       'grammar.examples': 'Examples',
       'grammar.mistake': 'Common mistake',
       'grammar.practice': 'Practise',
-      'grammar.extraNote': '12 extra exercises per topic: order, complete, choose, correct, translate and memory.',
+      'grammar.extraNote': '8 new hand-written exercises per topic, each with a different format.',
       'grammar.extraExplain': 'Example sentence from the topic.',
       'grammar.practiceTitle': 'Grammar practice',
       'grammar.practiceIntro': '20 surprise exercises from all 30 topics: order, complete, choose, correct, translate and play memory.',
@@ -2464,8 +2464,8 @@
 
     fa: {
       'meta.title': "Norsk Kjekt — دورهٔ رایگان زبان نروژی برای فارسی‌زبانان A0–C2",
-      'meta.description': "دورهٔ رایگان نروژی بوکمال برای فارسی‌زبانان در نروژ و ایران: ۱۵ درس، ۷۲۷ تمرین، ۹۰۰ واژه، ۲۰۰ فعل، تمرین تلفظ و آزمون Norskprøve. بدون ثبت‌نام.",
-      'meta.ogDescription': "۱۵ درس بوکمول برای فارسی‌زبانان در نروژ و ایران، ۷۲۷ تمرین، ۹۰۰ واژه، ۲۰۰ فعل، تمرین تلفظ و ۴ آزمون Norskprøve. بدون ثبت‌نام.",
+      'meta.description': "دورهٔ رایگان نروژی بوکمال برای فارسی‌زبانان در نروژ و ایران: ۱۵ درس، ۵۴۷ تمرین، ۹۰۰ واژه، ۲۰۰ فعل، تمرین تلفظ و آزمون Norskprøve. بدون ثبت‌نام.",
+      'meta.ogDescription': "۱۵ درس بوکمول برای فارسی‌زبانان در نروژ و ایران، ۵۴۷ تمرین، ۹۰۰ واژه، ۲۰۰ فعل، تمرین تلفظ و ۴ آزمون Norskprøve. بدون ثبت‌نام.",
       'meta.ogAlt': "Norsk Kjekt: دورهٔ رایگان زبان نروژی برای فارسی‌زبانان",
       'skip': "پرش به محتوا",
       'nav.primary': "اصلی",
@@ -2938,7 +2938,7 @@
       'grammar.examples': "مثال‌ها",
       'grammar.mistake': "اشتباه رایج",
       'grammar.practice': "تمرین",
-      'grammar.extraNote': "۱۲ تمرین بیشتر برای هر موضوع: مرتب کردن، کامل کردن، انتخاب، تصحیح، ترجمه و حافظه.",
+      'grammar.extraNote': "۸ تمرین تازه برای هر موضوع، دست‌نویس و با قالب‌های گوناگون.",
       'grammar.extraExplain': "جملهٔ نمونهٔ موضوع.",
       'grammar.practiceTitle': "تمرین دستور زبان",
       'grammar.practiceIntro': "۲۰ تمرین غافلگیرکننده از ۳۰ موضوع: مرتب کردن، کامل کردن، انتخاب، تصحیح، ترجمه و بازی حافظه.",

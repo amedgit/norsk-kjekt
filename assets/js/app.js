@@ -234,7 +234,7 @@
   ensureKort();
   ensureSnakk();
   ensureFrases();
-  expandGrammarExercises();
+  addGrammarPractice();
 
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* modo privado */ }
@@ -3748,131 +3748,15 @@
       '</div></a>';
   }
 
-  function expandGrammarExercises() {
-    if (!GRAMMAR || GRAMMAR._expanded) return;
-    var wordPool = [];
-    var seenWords = {};
+  function addGrammarPractice() {
+    if (!GRAMMAR || GRAMMAR._practiceAdded) return;
+    var base = window.GRAMMAR_PRACTICE || {};
+    var extra = window.GRAMMAR_PRACTICE_EXTRA || {};
     GRAMMAR.topics.forEach(function (topic) {
-      topic.examples.forEach(function (e) {
-        String(e.no || '').split(/\s+/).forEach(function (w) {
-          var clean = w.replace(/[^\p{L}æøåÆØÅ]/gu, '');
-          if (clean.length >= 3 && !seenWords[clean]) {
-            seenWords[clean] = true;
-            wordPool.push(w);
-          }
-        });
-      });
+      var list = (base[topic.id] || []).concat(extra[topic.id] || []);
+      if (list.length) topic.exercises = list;
     });
-    GRAMMAR.topics.forEach(function (topic) {
-      if (topic._expanded) return;
-      topic._expanded = true;
-      var extras = [];
-      topic.examples.forEach(function (ex) {
-        var words = String(ex.no || '').split(/\s+/).filter(Boolean);
-        if (words.length > 1) {
-          extras.push({
-            type: 'order',
-            prompt: t('ex.defaultOrder'),
-            words: words.slice(),
-            es: ex.es,
-            explain: t('grammar.extraExplain')
-          });
-        }
-        var candidates = [];
-        words.forEach(function (w, i) {
-          var clean = w.replace(/[^\p{L}æøåÆØÅ]/gu, '');
-          if (i > 0 && clean.length >= 3) candidates.push(i);
-        });
-        if (!candidates.length) return;
-        var index = candidates[Math.floor(Math.random() * candidates.length)];
-        var answer = words[index];
-        var distractors = [];
-        wordPool.forEach(function (w) {
-          if (w !== answer && distractors.indexOf(w) === -1) distractors.push(w);
-        });
-        distractors = shuffle(distractors).slice(0, 3);
-        extras.push({
-          type: 'gap',
-          prompt: t('ex.defaultGap'),
-          sentence: words.map(function (w, i) { return i === index ? '___' : w; }).join(' '),
-          answers: [answer],
-          bank: shuffle([answer].concat(distractors)),
-          es: ex.es,
-          explain: t('grammar.extraExplain')
-        });
-        var mcqDistractors = wordPool.filter(function (w) { return w !== answer; });
-        mcqDistractors = shuffle(mcqDistractors).slice(0, 3);
-        var mcqOptions = shuffle([answer].concat(mcqDistractors));
-        extras.push({
-          type: 'mcq',
-          prompt: t('grammar.chooseWord') + ' «' + words.map(function (w, i) { return i === index ? '___' : w; }).join(' ') + '»',
-          options: mcqOptions,
-          answer: mcqOptions.indexOf(answer),
-          audio: ex.no,
-          es: ex.es,
-          explain: t('grammar.extraExplain')
-        });
-      });
-      if (topic.mistake && topic.mistake.wrong && topic.mistake.right) {
-        var wrongWords = topic.mistake.wrong.split(/\s+/);
-        var rightWords = topic.mistake.right.split(/\s+/);
-        var wrongIndex = -1;
-        var diffCount = 0;
-        for (var wi = 0; wi < Math.min(wrongWords.length, rightWords.length); wi++) {
-          if (wrongWords[wi] !== rightWords[wi]) {
-            if (wrongIndex === -1) wrongIndex = wi;
-            diffCount++;
-          }
-        }
-        diffCount += Math.abs(wrongWords.length - rightWords.length);
-        var reordered = wrongWords.length === rightWords.length &&
-          wrongWords.slice().sort().join('|') === rightWords.slice().sort().join('|');
-        if (wrongIndex > -1 && diffCount === 1 && !reordered) {
-          /* Un solo token cambia: ejercicio de detective. */
-          extras.push({
-            type: 'fix',
-            prompt: t('grammar.fixPrompt'),
-            sentence: topic.mistake.wrong,
-            wrong: wrongIndex,
-            correct: topic.mistake.right,
-            explain: topic.mistake.why
-          });
-        } else {
-          /* Orden, inserción o frase muy distinta: elegir la frase correcta. */
-          var sentenceOptions = shuffle([topic.mistake.wrong, topic.mistake.right]);
-          extras.push({
-            type: 'mcq',
-            prompt: t('grammar.whichCorrect'),
-            options: sentenceOptions,
-            answer: sentenceOptions.indexOf(topic.mistake.right),
-            explain: topic.mistake.why
-          });
-        }
-      }
-      if (topic.examples.length >= 2) {
-        extras.push({
-          type: 'memory',
-          prompt: t('grammar.memoryPrompt'),
-          pairs: topic.examples.slice(0, 3).map(function (ex) {
-            return { a: ex.no, b: ex.es };
-          }),
-          explain: t('grammar.memoryExplain')
-        });
-      }
-      if (topic.examples[0]) {
-        extras.push({
-          type: 'transform',
-          prompt: t('grammar.translatePrompt'),
-          source: topic.examples[0].es,
-          answers: [topic.examples[0].no],
-          es: topic.examples[0].no,
-          noAudio: true,
-          explain: t('grammar.extraExplain')
-        });
-      }
-      topic.exercises = topic.exercises.concat(extras);
-    });
-    GRAMMAR._expanded = true;
+    GRAMMAR._practiceAdded = true;
   }
 
   function grammarAllExercises() {

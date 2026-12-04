@@ -5,7 +5,7 @@
    - navegación: red primero, con la app cacheada como respaldo offline.
    Sube CACHE_VERSION en cada despliegue para renovar los caches. */
 
-const CACHE_VERSION = 'v89';
+const CACHE_VERSION = 'v90';
 const CORE = `norsk-kjekt-core-${CACHE_VERSION}`;
 const RUNTIME = `norsk-kjekt-runtime-${CACHE_VERSION}`;
 
@@ -28,6 +28,8 @@ const PRECACHE = [
   'noruego-para-camareros/',
   'ejercicios-noruego/',
   'bokmal-o-nynorsk/',
+  'assets/js/grammar-practice.js',
+  'assets/js/grammar-practice-extra.js',
   'assets/js/app.js',
   'assets/js/robinson3d.js',
   'assets/vendor/three.module.min.js',
