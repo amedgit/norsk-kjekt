@@ -88,12 +88,12 @@ cacheada.
 | Parte | Contenido |
 |---|---|
 | Lecciones | 15 lecciones A1–C2 con página propia (`#/lecciones`): buscador, filtros por nivel, progreso y acceso directo a cada lección |
-| Práctica | 547 ejercicios en 10 formatos, test de nivel de 18 preguntas, entrenador de números, hora y preposiciones y práctica de pronunciación con micrófono |
+| Práctica | 727 ejercicios en 10 formatos, test de nivel de 18 preguntas, entrenador de números, hora y preposiciones y práctica de pronunciación con micrófono |
 | Samtaler | 7 conversaciones cotidianas (A2–B1: portal, cafetería, restaurante, tienda, trabajo, médico y teléfono) con 66 réplicas, audio por línea, traducciones plegables, vocabulario, frases y 35 ejercicios |
 | Frasebank | 582 frases reales de lecciones, gramática, diálogos, mensajes, verbos y coloquial; rondas de 10 con ordenar, completar y significado, filtros por nivel y fuente |
 | Snakk | Conversaciones guiadas por voz en cuatro escenarios (cafetería, médico, casero y entrevista de trabajo): el personaje habla en noruego, el usuario responde por micrófono o texto, con ramas, pistas, traducción, audio y puntuación |
 | A0 | Sección `#/a0` para empezar desde cero: alfabeto, vocales, consonantes, pronunciación, primeras frases y 8 ejercicios |
-| Gramática | Referencia `#/gramatica` A0–B2: 30 temas con reglas, ejemplos con audio, errores típicos y 240 ejercicios; ronda mixta de 20 en `#/gramatica/practica` |
+| Gramática | Referencia `#/gramatica` A0–B2: 30 temas con reglas, ejemplos con audio, errores típicos y 420 ejercicios; ronda mixta de 20 y reto rápido de 10 |
 | Verbos | 200 verbos esenciales con presente, pasado, perfecto, imperativo, ejemplo, audio y progreso |
 | Flashcards | Mazos de vocabulario por tema con audio, dos direcciones, repaso espaciado (1/3/7/15/30 días) y progreso. **Kortmodus** añade una baraja inteligente con swipe y tarjetas propias importables |
 | Robinson | «Robinson Crusoe»: adaptación propia del clásico de 1719, cinco capítulos abiertos con escenas 3D, ilustraciones, audio, vocabulario, gramática y 5 ejercicios cada uno |
@@ -121,7 +121,7 @@ El selector **ES / EN / فا** de la cabecera cambia todo lo que no es noruego:
 - textos de la interfaz, botones, filtros, avisos y resultados;
 - explicaciones, objetivos, trucos y notas culturales;
 - traducciones de textos, vocabulario, frases y diálogos;
-- prompts, opciones, pistas y explicaciones de los 547 ejercicios;
+- prompts, opciones, pistas y explicaciones de los 727 ejercicios;
 - instrucciones, explicaciones y rúbricas de autoevaluación del simulacro;
 - las tablas de palabras y verbos (la columna de significados).
 
@@ -568,11 +568,13 @@ La referencia `#/gramatica` reúne 30 temas explicados desde cero:
 - B1: pasiva, adjetivo definido, partículas, condicionales, estilo indirecto y orden en subordinadas.
 - B2: sustantivación, conectores avanzados, énfasis, registro, idiomas y cohesión.
 
-Cada tema tiene reglas, ejemplos con audio, un error típico corregido y ocho
-ejercicios: los dos originales y seis generados a partir de las frases de
-ejemplo. En total son 240 ejercicios de gramática. La ruta
-`#/gramatica/practica` mezcla 20 ejercicios de todos los temas. El progreso vive
-en `state.grammar.topics`; los fallos usan la firma
+Cada tema tiene reglas, ejemplos con audio, un error típico corregido y catorce
+ejercicios: los dos originales y doce generados a partir de las frases de
+ejemplo. Hay ordenar, completar, elegir la palabra, detectar el error, elegir la
+frase correcta, traducir y un juego de memoria. En total son 420 ejercicios de
+gramática. La ruta `#/gramatica/practica` mezcla 20 ejercicios de todos los
+temas y `#/gramatica/reto` propone un reto rápido de 10. El progreso vive en
+`state.grammar.topics`; los fallos usan la firma
 `grammar#<id>#<índice>`. El acceso está en el menú superior como **Gramática**,
 además del pie y la página de Lecciones.
 

@@ -475,6 +475,8 @@
     var correct = 0;
     var results = [];
     var locked = false;
+    var streak = 0;
+    var bestStreak = 0;
 
     function header() {
       var dots = list.map(function (_, k) {
@@ -485,13 +487,21 @@
         return '<span class="' + cls + '"></span>';
       }).join('');
       return '<div class="ex-top"><span class="ex-label">' + esc(opts.label || t('ex.practice')) + '</span>' +
-        '<span class="ex-count">' + Math.min(idx + 1, list.length) + ' / ' + list.length + '</span></div>' +
+        '<span class="ex-count">' + Math.min(idx + 1, list.length) + ' / ' + list.length +
+        (opts.challenge ? '<span class="ex-streak" id="ex-streak">🔥 ' + streak + '</span>' : '') + '</span></div>' +
         '<div class="dots">' + dots + '</div>';
     }
 
     function showFeedback(ok, item, solution, audioOverride) {
       results[idx] = ok;
-      if (ok) correct++;
+      if (ok) {
+        correct++;
+        if (opts.challenge) { streak++; if (streak > bestStreak) bestStreak = streak; }
+      } else {
+        streak = 0;
+      }
+      var streakEl = mount.querySelector('#ex-streak');
+      if (streakEl) streakEl.textContent = '🔥 ' + streak;
       var fb = mount.querySelector('#fb');
       var next = mount.querySelector('#next');
       if (!fb) return;
@@ -582,7 +592,7 @@
     /* ---- transform: reescribir una frase ---- */
     function buildTransform(item) {
       return '<p class="ex-prompt">' + esc(item.prompt || t('ex.defaultTransform')) + '</p>' +
-        '<div class="source">' + say(item.source) + '<span>' + esc(item.source) + '</span></div>' +
+        '<div class="source">' + (item.noAudio ? '' : say(item.source)) + '<span>' + esc(item.source) + '</span></div>' +
         (item.hint ? '<p class="ex-hint">' + esc(item.hint) + '</p>' : '') +
         '<input class="transform-input" id="gap" type="text" autocomplete="off" autocapitalize="off" ' +
         'spellcheck="false" placeholder="' + esc(t('ex.writeYourSentence')) + '" aria-label="' + esc(t('ex.answer')) + '">' +
@@ -639,7 +649,7 @@
       }, []));
       return '<p class="ex-prompt">' + esc(item.prompt || t('ex.defaultMemory')) + '</p>' +
         '<p class="ex-hint" id="memory-hint">' + esc(t('ex.memoryHint')) + '</p>' +
-        '<div class="memory-grid" id="memory">' + cards.map(function (c, i) {
+        '<div class="memory-grid' + (cards.length === 6 ? ' six' : '') + '" id="memory">' + cards.map(function (c, i) {
           return '<button class="mem-card" data-key="' + c.key + '" data-i="' + i + '" ' +
             'aria-label="' + esc(t('ex.cardN', { n: i + 1 })) + '">' +
             '<span class="mem-face mem-back">🇳🇴</span>' +
@@ -1163,6 +1173,9 @@
       mount.innerHTML =
         '<div class="result">' +
         '<div class="score">' + correct + '<small>/' + total + '</small></div>' +
+        (opts.challenge && bestStreak > 1
+          ? '<div class="result-streak">🔥 ' + esc(t('grammar.streakResult', { n: bestStreak })) + '</div>'
+          : '') +
         '<p>' + esc(msg) + '</p>' +
         (failed.length
           ? '<div class="failed-list">' + failed.map(function (k) {
@@ -1199,6 +1212,8 @@
       idx = 0;
       correct = 0;
       results = [];
+      streak = 0;
+      bestStreak = 0;
       draw();
     }
 
@@ -3785,7 +3800,76 @@
           es: ex.es,
           explain: t('grammar.extraExplain')
         });
+        var mcqDistractors = wordPool.filter(function (w) { return w !== answer; });
+        mcqDistractors = shuffle(mcqDistractors).slice(0, 3);
+        var mcqOptions = shuffle([answer].concat(mcqDistractors));
+        extras.push({
+          type: 'mcq',
+          prompt: t('grammar.chooseWord') + ' «' + words.map(function (w, i) { return i === index ? '___' : w; }).join(' ') + '»',
+          options: mcqOptions,
+          answer: mcqOptions.indexOf(answer),
+          audio: ex.no,
+          es: ex.es,
+          explain: t('grammar.extraExplain')
+        });
       });
+      if (topic.mistake && topic.mistake.wrong && topic.mistake.right) {
+        var wrongWords = topic.mistake.wrong.split(/\s+/);
+        var rightWords = topic.mistake.right.split(/\s+/);
+        var wrongIndex = -1;
+        var diffCount = 0;
+        for (var wi = 0; wi < Math.min(wrongWords.length, rightWords.length); wi++) {
+          if (wrongWords[wi] !== rightWords[wi]) {
+            if (wrongIndex === -1) wrongIndex = wi;
+            diffCount++;
+          }
+        }
+        diffCount += Math.abs(wrongWords.length - rightWords.length);
+        var reordered = wrongWords.length === rightWords.length &&
+          wrongWords.slice().sort().join('|') === rightWords.slice().sort().join('|');
+        if (wrongIndex > -1 && diffCount === 1 && !reordered) {
+          /* Un solo token cambia: ejercicio de detective. */
+          extras.push({
+            type: 'fix',
+            prompt: t('grammar.fixPrompt'),
+            sentence: topic.mistake.wrong,
+            wrong: wrongIndex,
+            correct: topic.mistake.right,
+            explain: topic.mistake.why
+          });
+        } else {
+          /* Orden, inserción o frase muy distinta: elegir la frase correcta. */
+          var sentenceOptions = shuffle([topic.mistake.wrong, topic.mistake.right]);
+          extras.push({
+            type: 'mcq',
+            prompt: t('grammar.whichCorrect'),
+            options: sentenceOptions,
+            answer: sentenceOptions.indexOf(topic.mistake.right),
+            explain: topic.mistake.why
+          });
+        }
+      }
+      if (topic.examples.length >= 2) {
+        extras.push({
+          type: 'memory',
+          prompt: t('grammar.memoryPrompt'),
+          pairs: topic.examples.slice(0, 3).map(function (ex) {
+            return { a: ex.no, b: ex.es };
+          }),
+          explain: t('grammar.memoryExplain')
+        });
+      }
+      if (topic.examples[0]) {
+        extras.push({
+          type: 'transform',
+          prompt: t('grammar.translatePrompt'),
+          source: topic.examples[0].es,
+          answers: [topic.examples[0].no],
+          es: topic.examples[0].no,
+          noAudio: true,
+          explain: t('grammar.extraExplain')
+        });
+      }
       topic.exercises = topic.exercises.concat(extras);
     });
     GRAMMAR._expanded = true;
@@ -3799,20 +3883,25 @@
     return out;
   }
 
-  function renderGrammarPractice() {
-    var items = shuffle(grammarAllExercises()).slice(0, 20);
+  function renderGrammarPractice(mode) {
+    var challenge = mode === 'reto';
+    var count = challenge ? 10 : 20;
+    var title = challenge ? t('grammar.challengeTitle') : t('grammar.practiceTitle');
+    var intro = challenge ? t('grammar.challengeIntro') : t('grammar.practiceIntro');
+    var items = shuffle(grammarAllExercises()).slice(0, count);
     app.innerHTML =
-      '<div class="crumbs"><a href="#/">' + esc(t('crumb.home')) + '</a> <span>›</span> <a href="#/gramatica">' + esc(t('grammar.title')) + '</a> <span>›</span> <span>' + esc(t('grammar.practiceTitle')) + '</span></div>' +
+      '<div class="crumbs"><a href="#/">' + esc(t('crumb.home')) + '</a> <span>›</span> <a href="#/gramatica">' + esc(t('grammar.title')) + '</a> <span>›</span> <span>' + esc(title) + '</span></div>' +
       '<section class="colo-intro grammar-intro">' +
       '  <span class="eyebrow">' + esc(t('grammar.eyebrow')) + '</span>' +
-      '  <h1>' + esc(t('grammar.practiceTitle')) + '</h1>' +
-      '  <p>' + esc(t('grammar.practiceIntro')) + '</p>' +
+      '  <h1>' + esc(title) + '</h1>' +
+      '  <p>' + esc(intro) + '</p>' +
       '</section>' +
       '<section class="card"><div id="grammar-practice-mount"></div></section>' +
       '<div class="actions"><a class="btn ghost" href="#/gramatica">' + esc(t('grammar.practiceBack')) + '</a></div>';
     var mount = document.getElementById('grammar-practice-mount');
     runExercises(mount, items, {
-      label: t('grammar.practiceLabel'),
+      challenge: challenge,
+      label: challenge ? t('grammar.challengeLabel') : t('grammar.practiceLabel'),
       onDone: function (res) {
         addXp(res.correct * 10);
         markDay();
@@ -3837,7 +3926,8 @@
       '  <p>' + esc(t('grammar.intro', { n: GRAMMAR.topics.length })) + '</p>' +
       '  <div class="story-progress"><span>' + esc(t('grammar.progress', { done: done, total: GRAMMAR.topics.length })) + '</span>' +
       '    <span class="meter"><i style="width:' + Math.round((done / GRAMMAR.topics.length) * 100) + '%"></i></span></div>' +
-      '  <div class="fun-banner-actions story-actions"><a class="btn primary" href="#/gramatica/practica">' + esc(t('grammar.practiceCta')) + ' →</a></div>' +
+      '  <div class="fun-banner-actions story-actions"><a class="btn primary" href="#/gramatica/practica">' + esc(t('grammar.practiceCta')) + ' →</a>' +
+      '  <a class="btn ghost" href="#/gramatica/reto">' + esc(t('grammar.challengeCta')) + ' →</a></div>' +
       '</section>' +
       levels.map(function (lv) {
         var list = GRAMMAR.topics.filter(function (t) { return t.level === lv; });
@@ -9245,7 +9335,7 @@
       }
       else renderGames();
     } else if (name === 'gramatica') {
-      if (arg === 'practica') renderGrammarPractice();
+      if (arg === 'practica' || arg === 'reto') renderGrammarPractice(arg);
       else if (arg) renderGrammarTopic(grammarTopic(arg));
       else renderGrammar();
     } else if (name === 'verbos') {

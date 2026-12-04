@@ -390,6 +390,14 @@ main {
 .ex-top { display: flex; align-items: center; justify-content: space-between; font-size: .78rem; color: var(--muted); }
 .ex-label { text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
 .ex-count { font-variant-numeric: tabular-nums; }
+.ex-streak { margin-inline-start: .55rem; color: #c2410c; font-weight: 800; }
+.result-streak {
+  display: inline-flex; align-items: center; gap: .3rem;
+  margin: .3rem 0 .2rem; padding: .25rem .65rem; border-radius: 999px;
+  background: #fff1e6; border: 1px solid #f6c9a8; color: #9a3412;
+  font-size: .8rem; font-weight: 800;
+}
+html[data-theme="dark"] .result-streak { background: rgba(251, 146, 60, .14); border-color: rgba(251, 146, 60, .35); color: #fdba74; }
 
 .dots { display: flex; gap: .3rem; }
 .dot { height: 5px; flex: 1; background: var(--line); border-radius: 99px; }
@@ -968,6 +976,7 @@ main {
 .fix-word[disabled] { cursor: default; }
 
 .memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .55rem; }
+.memory-grid.six { grid-template-columns: repeat(3, 1fr); }
 .mem-card {
   min-height: 5.4rem; padding: .45rem; border: 1px solid var(--line);
   border-radius: 12px; background: linear-gradient(145deg, #fff, #eef2fb);
@@ -1692,7 +1701,7 @@ html[data-theme="sepia"] .cw-cell.block { background: #3b2b1a; }
   .vocab { grid-template-columns: 1fr 1fr; }
   .result .score { font-size: 2.1rem; }
   .para .no { font-size: .98rem; }
-  .memory-grid { grid-template-columns: repeat(3, 1fr); }
+  .memory-grid, .memory-grid.six { grid-template-columns: repeat(3, 1fr); }
   .mem-card { min-height: 4.7rem; font-size: .82rem; }
   .word-tools input, .word-tools select { flex-basis: 100%; }
   .wb-switch { width: 100%; justify-content: center; }
@@ -1709,7 +1718,7 @@ html[data-theme="sepia"] .cw-cell.block { background: #3b2b1a; }
 }
 
 @media (max-width: 440px) {
-  .memory-grid { grid-template-columns: repeat(2, 1fr); }
+  .memory-grid, .memory-grid.six { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
