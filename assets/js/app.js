@@ -234,6 +234,7 @@
   ensureKort();
   ensureSnakk();
   ensureFrases();
+  expandGrammarExercises();
 
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* modo privado */ }
@@ -3732,6 +3733,96 @@
       '</div></a>';
   }
 
+  function expandGrammarExercises() {
+    if (!GRAMMAR || GRAMMAR._expanded) return;
+    var wordPool = [];
+    var seenWords = {};
+    GRAMMAR.topics.forEach(function (topic) {
+      topic.examples.forEach(function (e) {
+        String(e.no || '').split(/\s+/).forEach(function (w) {
+          var clean = w.replace(/[^\p{L}æøåÆØÅ]/gu, '');
+          if (clean.length >= 3 && !seenWords[clean]) {
+            seenWords[clean] = true;
+            wordPool.push(w);
+          }
+        });
+      });
+    });
+    GRAMMAR.topics.forEach(function (topic) {
+      if (topic._expanded) return;
+      topic._expanded = true;
+      var extras = [];
+      topic.examples.forEach(function (ex) {
+        var words = String(ex.no || '').split(/\s+/).filter(Boolean);
+        if (words.length > 1) {
+          extras.push({
+            type: 'order',
+            prompt: t('ex.defaultOrder'),
+            words: words.slice(),
+            es: ex.es,
+            explain: t('grammar.extraExplain')
+          });
+        }
+        var candidates = [];
+        words.forEach(function (w, i) {
+          var clean = w.replace(/[^\p{L}æøåÆØÅ]/gu, '');
+          if (i > 0 && clean.length >= 3) candidates.push(i);
+        });
+        if (!candidates.length) return;
+        var index = candidates[Math.floor(Math.random() * candidates.length)];
+        var answer = words[index];
+        var distractors = [];
+        wordPool.forEach(function (w) {
+          if (w !== answer && distractors.indexOf(w) === -1) distractors.push(w);
+        });
+        distractors = shuffle(distractors).slice(0, 3);
+        extras.push({
+          type: 'gap',
+          prompt: t('ex.defaultGap'),
+          sentence: words.map(function (w, i) { return i === index ? '___' : w; }).join(' '),
+          answers: [answer],
+          bank: shuffle([answer].concat(distractors)),
+          es: ex.es,
+          explain: t('grammar.extraExplain')
+        });
+      });
+      topic.exercises = topic.exercises.concat(extras);
+    });
+    GRAMMAR._expanded = true;
+  }
+
+  function grammarAllExercises() {
+    var out = [];
+    GRAMMAR.topics.forEach(function (topic) {
+      (topic.exercises || []).forEach(function (item) { out.push(item); });
+    });
+    return out;
+  }
+
+  function renderGrammarPractice() {
+    var items = shuffle(grammarAllExercises()).slice(0, 20);
+    app.innerHTML =
+      '<div class="crumbs"><a href="#/">' + esc(t('crumb.home')) + '</a> <span>›</span> <a href="#/gramatica">' + esc(t('grammar.title')) + '</a> <span>›</span> <span>' + esc(t('grammar.practiceTitle')) + '</span></div>' +
+      '<section class="colo-intro grammar-intro">' +
+      '  <span class="eyebrow">' + esc(t('grammar.eyebrow')) + '</span>' +
+      '  <h1>' + esc(t('grammar.practiceTitle')) + '</h1>' +
+      '  <p>' + esc(t('grammar.practiceIntro')) + '</p>' +
+      '</section>' +
+      '<section class="card"><div id="grammar-practice-mount"></div></section>' +
+      '<div class="actions"><a class="btn ghost" href="#/gramatica">' + esc(t('grammar.practiceBack')) + '</a></div>';
+    var mount = document.getElementById('grammar-practice-mount');
+    runExercises(mount, items, {
+      label: t('grammar.practiceLabel'),
+      onDone: function (res) {
+        addXp(res.correct * 10);
+        markDay();
+        save();
+        refreshHud();
+        if (mount) mount.insertAdjacentHTML('beforeend', '<p class="ex-hint">' + esc(t('result.progress', { n: res.correct * 10 })) + '</p>');
+      }
+    });
+  }
+
   function renderGrammar() {
     var levels = [];
     GRAMMAR.topics.forEach(function (t) {
@@ -3746,6 +3837,7 @@
       '  <p>' + esc(t('grammar.intro', { n: GRAMMAR.topics.length })) + '</p>' +
       '  <div class="story-progress"><span>' + esc(t('grammar.progress', { done: done, total: GRAMMAR.topics.length })) + '</span>' +
       '    <span class="meter"><i style="width:' + Math.round((done / GRAMMAR.topics.length) * 100) + '%"></i></span></div>' +
+      '  <div class="fun-banner-actions story-actions"><a class="btn primary" href="#/gramatica/practica">' + esc(t('grammar.practiceCta')) + ' →</a></div>' +
       '</section>' +
       levels.map(function (lv) {
         var list = GRAMMAR.topics.filter(function (t) { return t.level === lv; });
@@ -3787,7 +3879,8 @@
       '<p class="gra-right">✓ ' + esc(topic.mistake.right) + ' ' + say(topic.mistake.right) + '</p>' +
       '<p class="muted">' + esc(topic.mistake.why) + '</p></section>' +
 
-      '<section class="card gra-card" id="gra-practice"><h2>' + esc(t('grammar.practice')) + '</h2><div id="gra-ex-mount"></div></section>' +
+      '<section class="card gra-card" id="gra-practice"><h2>' + esc(t('grammar.practice')) + '</h2>' +
+      '<p class="gra-extra">' + esc(t('grammar.extraNote')) + '</p><div id="gra-ex-mount"></div></section>' +
 
       '<nav class="story-nav">' +
       (prev ? '<a class="btn ghost" href="#/gramatica/' + prev.id + '">← ' + esc(t('grammar.prev', { title: prev.title })) + '</a>' : '<span></span>') +
@@ -9152,7 +9245,8 @@
       }
       else renderGames();
     } else if (name === 'gramatica') {
-      if (arg) renderGrammarTopic(grammarTopic(arg));
+      if (arg === 'practica') renderGrammarPractice();
+      else if (arg) renderGrammarTopic(grammarTopic(arg));
       else renderGrammar();
     } else if (name === 'verbos') {
       if (arg === 'alle') renderVerbosAll();
