@@ -5448,7 +5448,7 @@ window.COURSE = {
         exercises: [
           {
             type: 'gap',
-            prompt: 'Completa la frase.',
+            prompt: 'Completa con el pronombre de «ella»:',
             sentence: '___ bor i Oslo.',
             answers: ['Hun'],
             bank: ['Hun', 'Han', 'Vi'],
