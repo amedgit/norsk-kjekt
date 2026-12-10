@@ -90,7 +90,8 @@ cacheada.
 | Lecciones | 15 lecciones A1–C2 con página propia (`#/lecciones`): buscador, filtros por nivel, progreso y acceso directo a cada lección |
 | Práctica | 547 ejercicios en 10 formatos, test de nivel de 18 preguntas, entrenador de números, hora y preposiciones y práctica de pronunciación con micrófono |
 | Samtaler | 7 conversaciones cotidianas (A2–B1: portal, cafetería, restaurante, tienda, trabajo, médico y teléfono) con 66 réplicas, audio por línea, traducciones plegables, vocabulario, frases y 35 ejercicios |
-| Frasebank | 582 frases reales de lecciones, gramática, diálogos, mensajes, verbos y coloquial; rondas de 10 con ordenar, completar y significado, filtros por nivel y fuente |
+| Frasebank | 1.515 frases reales del curso y de la vida diaria; rondas de 10 con ordenar, completar y significado, filtros por nivel y fuente |
+| Frases diarias | `#/frases/diario`: 1.007 frases de uso cotidiano en 20 categorías (casa, trabajo, compras, salud, transporte, trámites…), con búsqueda, audio y rondas de 10 |
 | Snakk | Conversaciones guiadas por voz en cuatro escenarios (cafetería, médico, casero y entrevista de trabajo): el personaje habla en noruego, el usuario responde por micrófono o texto, con ramas, pistas, traducción, audio y puntuación |
 | A0 | Sección `#/a0` para empezar desde cero: alfabeto, vocales, consonantes, pronunciación, primeras frases y 8 ejercicios |
 | Gramática | Referencia `#/gramatica` A0–B2: 30 temas con reglas, ejemplos con audio, errores típicos y 240 ejercicios; ronda mixta de 20 y reto rápido de 10 |
@@ -510,9 +511,9 @@ del árbol escrito y no inventan contenido nuevo.
 ### Frasebank
 
 `#/frases` es una práctica generada a partir de las frases que ya existen en el
-curso, sin duplicar contenido a mano. Reúne 582 frases únicas de A0/A1/B1/B2 de
-las lecciones, ejemplos de gramática, diálogos, mensajes, ejemplos de los 200
-verbos, expresiones coloquiales y frases del cuerpo.
+curso y del banco de frases diarias. Reúne 1.515 frases únicas de A0/B2 de las
+lecciones, ejemplos de gramática, diálogos, mensajes, ejemplos de los 200
+verbos, expresiones coloquiales, frases del cuerpo y frases de uso diario.
 
 - Filtros por nivel, fuente y búsqueda en noruego o español.
 - Cada ronda elige 10 frases y genera tres tipos de ejercicio: ordenar palabras,
@@ -520,6 +521,21 @@ verbos, expresiones coloquiales y frases del cuerpo.
 - Audio de la frase en la lista y en los ejercicios.
 - 5 XP por acierto; el contador de respuestas y rondas queda en `state.frases`.
 - La lista se puede explorar y ampliar por páginas de 40 frases.
+
+### Frases de uso diario
+
+`#/frases/diario` es un banco independiente de 1.007 frases para la vida
+cotidiana en Noruega, agrupadas en 20 categorías: saludos, presentaciones,
+cortesía, familia, casa, comida, compras, restaurante, transporte, trabajo,
+estudios, salud, emergencias, banco y papeleo, tiempo, ocio, viajes, tecnología,
+opiniones y expresiones.
+
+- Búsqueda en noruego o español.
+- Filtros por categoría y listado paginado de 60 en 60.
+- Audio por frase (MP3 si existe; si no, voz del navegador).
+- Rondas de 10 frases con ordenar, completar y elegir el significado.
+- 5 XP por acierto; el progreso comparte `state.frases` con Frasebank.
+- Acceso desde el banner de portada, Frasebank y `#/frases/diario`.
 
 ### Verbos esenciales
 

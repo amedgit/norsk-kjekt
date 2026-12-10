@@ -2818,6 +2818,103 @@
 
   var fraseCache = null;
   var fraseUi = { level: 'all', source: 'all', search: '', limit: 40 };
+  var DAILY_PHRASES = window.DAILY_PHRASES || {};
+  var dailyCache = null;
+  var dailyUi = { cat: 'all', search: '', limit: 60 };
+
+  function dailyPhrasePool() {
+    if (dailyCache) return dailyCache;
+    var out = [];
+    var seen = {};
+    Object.keys(DAILY_PHRASES).forEach(function (cat) {
+      (DAILY_PHRASES[cat] || []).forEach(function (row, i) {
+        var no = String(row[0] || '').trim();
+        var es = String(row[1] || '').trim();
+        var level = row[2] || 'A2';
+        if (!no || !es) return;
+        var key = pronNorm(no);
+        if (!key || seen[key]) return;
+        seen[key] = true;
+        out.push({ id: 'daily-' + cat + '-' + i, no: no, es: es, source: 'daily', level: level, cat: cat });
+      });
+    });
+    dailyCache = out;
+    return out;
+  }
+
+  function dailyCategories() {
+    var out = [];
+    var counts = {};
+    dailyPhrasePool().forEach(function (p) { counts[p.cat] = (counts[p.cat] || 0) + 1; });
+    Object.keys(DAILY_PHRASES).forEach(function (cat) {
+      if (counts[cat]) out.push({ id: cat, count: counts[cat] });
+    });
+    return out;
+  }
+
+  function dailyFiltered() {
+    var search = pronNorm(dailyUi.search);
+    return dailyPhrasePool().filter(function (p) {
+      if (dailyUi.cat !== 'all' && p.cat !== dailyUi.cat) return false;
+      if (search && pronNorm(p.no + ' ' + p.es).indexOf(search) === -1) return false;
+      return true;
+    });
+  }
+
+  function dailyListHTML(list) {
+    var shown = list.slice(0, dailyUi.limit);
+    if (!shown.length) return '<p class="frases-empty">' + esc(t('daily.empty')) + '</p>';
+    return shown.map(function (p) {
+      return '<div class="frase-row">' +
+        '<div class="frase-row-main"><span class="frase-meta">' + esc(t('daily.cat.' + p.cat)) + ' · ' + esc(p.level) + '</span>' +
+        '<p class="frase-no" lang="nb" dir="ltr">' + esc(p.no) + '</p>' +
+        '<p class="frase-es">' + esc(p.es) + '</p></div>' +
+        say(p.no) +
+        '</div>';
+    }).join('');
+  }
+
+  function dailyPaint() {
+    var list = dailyFiltered();
+    var count = document.getElementById('daily-count');
+    var listEl = document.getElementById('daily-list');
+    var more = document.getElementById('daily-more');
+    var start = document.getElementById('daily-start');
+    if (count) count.textContent = t('daily.available', { n: list.length });
+    if (listEl) listEl.innerHTML = dailyListHTML(list);
+    if (more) more.hidden = list.length <= dailyUi.limit;
+    if (start) start.disabled = !list.length;
+    document.querySelectorAll('[data-daily-cat]').forEach(function (b) {
+      var on = b.getAttribute('data-daily-cat') === dailyUi.cat;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function dailyStartSession() {
+    var pool = dailyFiltered();
+    if (!pool.length) return;
+    var mount = document.getElementById('daily-practice');
+    if (!mount) return;
+    mount.hidden = false;
+    var items = fraseBuildSession(pool, 10);
+    runExercises(mount, items, {
+      label: t('daily.practiceLabel'),
+      onDone: function (res) {
+        ensureFrases();
+        state.frases.played += 1;
+        state.frases.correct += res.correct;
+        addXp(res.correct * 5);
+        markDay();
+        save();
+        refreshHud();
+        var stats = document.getElementById('daily-stats');
+        if (stats) stats.textContent = t('daily.stats', { n: state.frases.correct });
+        mount.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+    mount.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 
   function frasePool() {
     if (fraseCache) return fraseCache;
@@ -2862,6 +2959,9 @@
     (BODY.phrases || []).forEach(function (p, i) { add(p.no, p.es, 'body', 'A2', 'body-p' + i); });
     (BODY.scenarios || []).forEach(function (sc, i) {
       (sc.lines || []).forEach(function (l, j) { add(l.no, l.es, 'body', 'B1', 'body-s' + i + '-' + j); });
+    });
+    dailyPhrasePool().forEach(function (p) {
+      add(p.no, p.es, 'daily', p.level, p.id);
     });
     fraseCache = out;
     return out;
@@ -3042,6 +3142,61 @@
     mount.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
+  function renderDailyPhrases() {
+    ensureFrases();
+    var pool = dailyPhrasePool();
+    var cats = dailyCategories();
+    var catBtns = '<button type="button" data-daily-cat="all">' + esc(t('daily.all')) + '</button>' +
+      cats.map(function (c) {
+        return '<button type="button" data-daily-cat="' + esc(c.id) + '">' + esc(t('daily.cat.' + c.id)) + ' <span>' + c.count + '</span></button>';
+      }).join('');
+    app.innerHTML =
+      '<div class="crumbs"><a href="#/">' + esc(t('crumb.home')) + '</a> <span>›</span> <a href="#/frases">' + esc(t('frases.title')) + '</a> <span>›</span> <span>' + esc(t('daily.title')) + '</span></div>' +
+      '<section class="frases-hero daily-hero"><div><span class="eyebrow">' + esc(t('daily.eyebrow')) + '</span>' +
+      '<h1>' + esc(t('daily.title')) + '</h1><p>' + esc(t('daily.intro')) + '</p>' +
+      '<div class="frases-badges"><span>💬 ' + esc(t('daily.available', { n: pool.length })) + '</span>' +
+      '<span>📚 ' + esc(t('daily.categories', { n: cats.length })) + '</span>' +
+      '<span id="daily-stats">' + esc(t('daily.stats', { n: state.frases.correct })) + '</span></div></div>' +
+      '<div class="frases-hero-emoji" aria-hidden="true">🌍</div></section>' +
+      '<section class="card frases-controls">' +
+      '<div class="frases-filter-group"><span class="frases-filter-label">' + esc(t('daily.category')) + '</span><div class="frases-chips" id="daily-cats">' + catBtns + '</div></div>' +
+      '<label class="frases-search"><span>' + esc(t('daily.searchLabel')) + '</span><input id="daily-search" type="search" autocomplete="off" placeholder="' + esc(t('daily.searchPlaceholder')) + '"></label>' +
+      '</section>' +
+      '<div class="frases-run"><div><b id="daily-count"></b><small>' + esc(t('daily.runHint')) + '</small></div>' +
+      '<button type="button" class="btn primary" id="daily-start">' + esc(t('daily.run10')) + ' →</button></div>' +
+      '<section class="card frases-practice" id="daily-practice" hidden></section>' +
+      '<section class="card frases-list-card"><div id="daily-list"></div><button type="button" class="btn ghost" id="daily-more">' + esc(t('daily.showMore')) + '</button></section>' +
+      '<div class="actions"><a class="btn ghost" href="#/frases">' + esc(t('daily.back')) + '</a></div>';
+    var search = document.getElementById('daily-search');
+    if (search) {
+      search.addEventListener('input', function () {
+        dailyUi.search = search.value;
+        dailyUi.limit = 60;
+        dailyPaint();
+      });
+    }
+    var catsBox = document.getElementById('daily-cats');
+    if (catsBox) {
+      catsBox.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-daily-cat]');
+        if (!b) return;
+        dailyUi.cat = b.getAttribute('data-daily-cat');
+        dailyUi.limit = 60;
+        dailyPaint();
+      });
+    }
+    var more = document.getElementById('daily-more');
+    if (more) {
+      more.addEventListener('click', function () {
+        dailyUi.limit += 60;
+        dailyPaint();
+      });
+    }
+    var start = document.getElementById('daily-start');
+    if (start) start.addEventListener('click', dailyStartSession);
+    dailyPaint();
+  }
+
   function renderFrases() {
     ensureFrases();
     var pool = frasePool();
@@ -3061,7 +3216,8 @@
       '<h1>' + esc(t('frases.title')) + '</h1><p>' + esc(t('frases.intro')) + '</p>' +
       '<div class="frases-badges"><span>💬 ' + esc(t('frases.available', { n: pool.length })) + '</span>' +
       '<span>📚 ' + esc(t('frases.sources', { n: sources.length })) + '</span>' +
-      '<span id="frases-stats">' + esc(t('frases.stats', { n: state.frases.correct })) + '</span></div></div>' +
+      '<span id="frases-stats">' + esc(t('frases.stats', { n: state.frases.correct })) + '</span></div>' +
+      '<div class="frases-hero-actions"><a class="btn ghost" href="#/frases/diario">' + esc(t('daily.open')) + ' →</a></div></div>' +
       '<div class="frases-hero-emoji" aria-hidden="true">🗣️</div></section>' +
       '<section class="card frases-controls">' +
       '<div class="frases-filter-group"><span class="frases-filter-label">' + esc(t('frases.level')) + '</span><div class="frases-chips" id="frases-levels">' + levelBtns + '</div></div>' +
@@ -6948,7 +7104,9 @@
       '<div class="frases-banner-icon" aria-hidden="true">💬</div>' +
       '<div class="frases-banner-copy"><span class="eyebrow">' + esc(t('frases.eyebrow')) + '</span>' +
       '<h2>' + esc(t('frases.bannerTitle')) + '</h2><p>' + esc(t('frases.bannerText')) + '</p></div>' +
-      '<div class="frases-banner-side"><span>🗣️ ' + n + '</span><a class="btn primary" href="#/frases">' + esc(t('frases.open')) + '</a></div></section>';
+      '<div class="frases-banner-side"><span>🗣️ ' + n + '</span>' +
+      '<a class="btn primary" href="#/frases">' + esc(t('frases.open')) + '</a>' +
+      '<a class="btn ghost" href="#/frases/diario">' + esc(t('daily.open')) + '</a></div></section>';
   }
 
   function renderHome() {
@@ -9236,7 +9394,8 @@
       if (arg) renderSnakkScenario(arg);
       else renderSnakkHub();
     } else if (name === 'frases') {
-      renderFrases();
+      if (arg === 'diario') renderDailyPhrases();
+      else renderFrases();
     } else if (name === 'pronunciacion') {
       renderPronunciation();
     } else if (name === 'a0') {

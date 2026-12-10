@@ -3934,7 +3934,7 @@ html[data-theme="sepia"] .frases-chips button.active { background: #12855a; bord
 .frases-banner-copy .eyebrow { background: rgba(56, 214, 230, .12); color: #8fe7f2; border: 1px solid rgba(56, 214, 230, .24); }
 .frases-banner-copy h2 { font-size: 1.05rem; margin: .1rem 0 .1rem; }
 .frases-banner-copy p { color: rgba(255, 255, 255, .65); font-size: .76rem; }
-.frases-banner-side { display: flex; align-items: center; gap: .55rem; margin-inline-start: auto; }
+.frases-banner-side { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: .55rem; margin-inline-start: auto; }
 .frases-banner-side > span { color: #8fe7f2; font-size: .75rem; font-weight: 750; white-space: nowrap; }
 
 @media (max-width: 700px) {
@@ -3948,4 +3948,28 @@ html[data-theme="sepia"] .frases-chips button.active { background: #12855a; bord
   .frases-search { align-items: flex-start; flex-direction: column; gap: .25rem; }
   .frases-search input { width: 100%; }
   #frases-list { max-height: 480px; }
+}
+
+/* ---------------- Frases de uso diario ---------------- */
+
+.frases-hero-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.frases-hero-actions .btn {
+  background: rgba(255, 255, 255, .1);
+  border-color: rgba(255, 255, 255, .32);
+  color: #fff;
+}
+.frases-hero-actions .btn:hover { background: rgba(255, 255, 255, .2); border-color: rgba(255, 255, 255, .5); }
+.daily-hero {
+  background:
+    radial-gradient(circle at 86% 8%, rgba(72, 232, 190, .2), transparent 36%),
+    radial-gradient(circle at 8% 100%, rgba(56, 214, 230, .13), transparent 38%),
+    linear-gradient(135deg, #0b2b2a, #104b45 55%, #1b5c63);
+  border-color: rgba(72, 232, 190, .25);
+}
+.daily-hero .eyebrow { background: rgba(72, 232, 190, .12); color: #8ef0d1; border-color: rgba(72, 232, 190, .28); }
+#daily-cats button span { opacity: .62; font-size: .66rem; margin-inline-start: .15rem; }
+#daily-list { max-height: 680px; overflow-y: auto; padding-inline-end: .25rem; }
+#daily-more { margin-top: .65rem; }
+@media (max-width: 560px) {
+  #daily-list { max-height: 560px; }
 }
