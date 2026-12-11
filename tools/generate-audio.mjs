@@ -49,6 +49,20 @@ const COURSE = sandbox.window.COURSE;
 
 /* ---------- recolectar todo lo que la app puede pronunciar ---------- */
 const texts = new Set();
+
+/* Frases de uso diario: mismo banco que #/frases/diario. */
+for (const f of ['daily-phrases-1.js', 'daily-phrases-2.js', 'daily-phrases-3.js', 'daily-phrases-4.js']) {
+  try {
+    vm.runInNewContext(readFileSync(path.join(ROOT, 'assets/js', f), 'utf8'), sandbox);
+  } catch (e) {
+    console.warn('No se pudo cargar', f, e.message);
+  }
+}
+for (const rows of Object.values(sandbox.window.DAILY_PHRASES || {})) {
+  for (const row of rows) {
+    if (row && row[0]) texts.add(row[0]);
+  }
+}
 for (const l of COURSE.lessons) {
   l.text.forEach((p) => texts.add(p.no));
   l.vocab.forEach((v) => texts.add(v.no));
