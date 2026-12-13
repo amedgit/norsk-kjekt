@@ -445,6 +445,29 @@
     return out;
   }
 
+  /* Reparte las respuestas correctas entre A/B/C/D para que no se concentren
+     siempre en la misma letra. Cada item debe ser un MCQ con options/answer. */
+  function balanceAnswerPositions(items) {
+    var mcq = items.filter(function (it) {
+      return it && Array.isArray(it.options) && it.options.length > 1 && typeof it.answer === 'number';
+    });
+    if (!mcq.length) return items;
+    var size = Math.min(4, Math.max.apply(null, mcq.map(function (it) { return it.options.length; })));
+    var targets = [];
+    mcq.forEach(function (_, i) { targets.push(i % size); });
+    targets = shuffle(targets);
+    mcq.forEach(function (item, i) {
+      var target = targets[i] % item.options.length;
+      if (target === item.answer) return;
+      item.options = item.options.slice();
+      var tmp = item.options[item.answer];
+      item.options[item.answer] = item.options[target];
+      item.options[target] = tmp;
+      item.answer = target;
+    });
+    return items;
+  }
+
   function preview(item) {
     if (item.type === 'gap') return item.sentence.replace('___', '____');
     if (item.type === 'order') return t('preview.order') + item.words.join(' ');
@@ -7916,9 +7939,13 @@
         picked = picked.concat(pool.filter(function (e) { return e.type !== 'mcq'; }).slice(0, 3 - picked.length));
       }
       picked.forEach(function (e) {
-        out.push(Object.assign({}, e, { _level: level }));
+        out.push(Object.assign({}, e, {
+          _level: level,
+          options: e.options ? e.options.slice() : e.options
+        }));
       });
     });
+    balanceAnswerPositions(out);
     return out;
   }
 
@@ -8688,6 +8715,16 @@
      ======================================================= */
 
   var EXAMS = (COURSE.exam && COURSE.exam.levels) || [];
+  (function balanceExamAnswers() {
+    var questions = [];
+    EXAMS.forEach(function (lv) {
+      ((lv.reading && lv.reading.texts) || []).forEach(function (tx) {
+        (tx.questions || []).forEach(function (q) { questions.push(q); });
+      });
+      ((lv.listening && lv.listening.questions) || []).forEach(function (q) { questions.push(q); });
+    });
+    balanceAnswerPositions(questions);
+  })();
   var ORDER = ['A1', 'A2', 'B1', 'B2'];
   var ex = null;
   var exTimer = null;
