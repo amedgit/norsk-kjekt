@@ -4118,6 +4118,14 @@
         lv.speaking.tasks.forEach(function (tk) { tk.checklist = tk.checklist.map(tf); });
       });
     }
+
+    if (window.DAILY_PHRASES) {
+      Object.keys(window.DAILY_PHRASES).forEach(function (cat) {
+        (window.DAILY_PHRASES[cat] || []).forEach(function (row) {
+          if (row && typeof row[1] === 'string') row[1] = tf(row[1]);
+        });
+      });
+    }
   }
 
   localizeCourse(window.COURSE || { lessons: [], fun: { packs: [] }, colloquial: [], wordbank: [], verbs: [] });

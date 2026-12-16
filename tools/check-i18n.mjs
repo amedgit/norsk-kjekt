@@ -15,6 +15,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const context = { window: {} };
 vm.createContext(context);
 vm.runInContext(readFileSync(join(root, 'assets/js/data.js'), 'utf8'), context);
+for (const f of ['daily-phrases-1.js', 'daily-phrases-2.js', 'daily-phrases-3.js', 'daily-phrases-4.js']) {
+  vm.runInContext(readFileSync(join(root, 'assets/js', f), 'utf8'), context);
+}
 
 /* [nombre legible, fichero, variable global] */
 const LANGS = [
@@ -23,6 +26,7 @@ const LANGS = [
 ];
 
 const C = context.window.COURSE;
+const DAILY = context.window.DAILY_PHRASES || {};
 
 const items = [];
 const add = (path, s) => { if (typeof s === 'string' && s.trim()) items.push({ path, s }); };
@@ -52,6 +56,10 @@ for (const l of C.lessons) {
     add(p + '.es', e.es);
     add(p + '.hint', e.hint);
   });
+}
+
+for (const [cat, rows] of Object.entries(DAILY)) {
+  rows.forEach((row, i) => add(`daily:${cat}.${i}`, row[1]));
 }
 
 C.colloquial.forEach((c, i) => {
