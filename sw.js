@@ -5,7 +5,7 @@
    - navegación: red primero, con la app cacheada como respaldo offline.
    Sube CACHE_VERSION en cada despliegue para renovar los caches. */
 
-const CACHE_VERSION = 'v94';
+const CACHE_VERSION = 'v95';
 const CORE = `norsk-kjekt-core-${CACHE_VERSION}`;
 const RUNTIME = `norsk-kjekt-runtime-${CACHE_VERSION}`;
 
@@ -34,6 +34,8 @@ const PRECACHE = [
   'assets/js/daily-phrases-2.js',
   'assets/js/daily-phrases-3.js',
   'assets/js/daily-phrases-4.js',
+  'assets/js/guide-i18n.js',
+  'assets/js/org-i18n.js',
   'assets/js/app.js',
   'assets/js/robinson3d.js',
   'assets/vendor/three.module.min.js',

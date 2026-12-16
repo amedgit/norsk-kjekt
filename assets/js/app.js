@@ -7132,7 +7132,333 @@
       '<a class="btn ghost" href="#/frases/diario">' + esc(t('daily.open')) + '</a></div></section>';
   }
 
+  /* =======================================================
+     Portada guiada (prototipo local)
+     ======================================================= */
+
+  var guideUi = { step: 1, goal: '', done: false };
+
+  function orgT(text, vars) {
+    var lang = (window.I18N && I18N.lang) || 'es';
+    var map = (window.ORG_I18N && window.ORG_I18N[lang]) || null;
+    var out = (map && map[text]) || text;
+    if (vars) Object.keys(vars).forEach(function (k) { out = String(out).replace('{' + k + '}', vars[k]); });
+    return out;
+  }
+
+  function localizeOrg(root) {
+    var lang = (window.I18N && I18N.lang) || 'es';
+    if (lang === 'es' || !root) return;
+    var map = window.ORG_I18N && window.ORG_I18N[lang];
+    if (!map) return;
+    try {
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      var nodes = [];
+      var n;
+      while ((n = walker.nextNode())) nodes.push(n);
+      nodes.forEach(function (node) {
+        var raw = node.nodeValue || '';
+        var key = raw.trim();
+        if (!key || !map[key]) return;
+        node.nodeValue = raw.replace(key, map[key]);
+      });
+    } catch (e) { /* navegadores sin TreeWalker */ }
+  }
+
+  function guideT(key, vars) {
+    var lang = (window.I18N && I18N.lang) || 'es';
+    var all = window.GUIDE_I18N || {};
+    var dict = all[lang] || all.en || all.es || {};
+    var s = dict[key] || (all.es && all.es[key]) || key;
+    if (vars) Object.keys(vars).forEach(function (k) { s = String(s).replace('{' + k + '}', vars[k]); });
+    return s;
+  }
+
+  function guideReset() { guideUi = { step: 1, goal: '', done: false }; }
+
+  function guideDismiss() {
+    try { localStorage.setItem('nk-guide-dismissed', '1'); } catch (e) { /* modo privado */ }
+  }
+
+  function guideClassic() {
+    guideDismiss();
+    if (location.hash === '' || location.hash === '#/' || location.hash === '#') renderHome();
+    else location.hash = '#/';
+  }
+
+  function guideDots(step) {
+    return '<div class="guide-dots" aria-hidden="true">' + [1, 2, 3].map(function (n) {
+      return '<span class="guide-dot' + (n === step ? ' active' : n < step ? ' done' : '') + '"></span>';
+    }).join('') + '</div>';
+  }
+
+  function guideGoalCard(id, icon, title, sub) {
+    return '<button type="button" class="guide-goal" data-guide-goal="' + id + '">' +
+      '<span class="guide-goal-icon" aria-hidden="true">' + icon + '</span>' +
+      '<b>' + esc(guideT(title)) + '</b><small>' + esc(guideT(sub)) + '</small>' +
+      '<span class="guide-goal-cta">' + esc(guideT('goalCta')) + '</span></button>';
+  }
+
+  function guideMissionHTML() {
+    var goal = guideUi.goal;
+    if (goal === 'some') {
+      return '<div class="guide-mission-card"><span class="guide-mission-icon" aria-hidden="true">🧭</span><div>' +
+        '<span class="guide-mission-label">' + esc(guideT('unlocked')) + '</span>' +
+        '<h2>' + esc(guideT('testTitle')) + '</h2><p>' + esc(guideT('testText')) + '</p>' +
+        '<a class="btn primary" data-guide-go href="#/nivel">' + esc(guideT('testCta')) + '</a></div></div>';
+    }
+    if (goal === 'exam') {
+      return '<div class="guide-mission-card"><span class="guide-mission-icon" aria-hidden="true">🎯</span><div>' +
+        '<span class="guide-mission-label">' + esc(guideT('unlocked')) + '</span>' +
+        '<h2>' + esc(guideT('examTitle')) + '</h2><p>' + esc(guideT('examText')) + '</p>' +
+        '<a class="btn primary" data-guide-go href="#/eksamen">' + esc(guideT('examCta')) + '</a></div></div>';
+    }
+    return '<div class="guide-mission-card"><span class="guide-mission-icon" aria-hidden="true">👋</span><div>' +
+      '<span class="guide-mission-label">' + esc(guideT('unlocked')) + '</span>' +
+      '<h2>' + esc(guideT('lessonTitle')) + '</h2><p>' + esc(guideT('lessonText')) + '</p>' +
+      '<a class="btn primary" data-guide-go href="#/leksjon/hei">' + esc(guideT('lessonCta')) + '</a></div></div>';
+  }
+
+  function guideChallenge() {
+    return [
+      { type: 'mcq', prompt: guideT('qHello'), options: ['Hei', 'Takk', 'Ha det', 'Unnskyld'], answer: 0 },
+      { type: 'mcq', prompt: guideT('qThanks'), options: ['Hei', 'Takk', 'Ha det', 'Unnskyld'], answer: 1 },
+      { type: 'mcq', prompt: guideT('qBye'), options: ['Hei', 'Takk', 'Ha det', 'Unnskyld'], answer: 2 }
+    ];
+  }
+
+  function renderGuidedStart() {
+    var step = guideUi.step;
+    var head = '<div class="guide-top"><span class="guide-brand">Norsk Kjekt · ' + esc(guideT('eyebrow')) + '</span>' +
+      '<button type="button" class="guide-skip" data-guide-classic>' + esc(guideT('classic')) + '</button></div>' +
+      '<div class="guide-progress"><span class="guide-step">' + esc(guideT('step', { n: step })) + '</span>' + guideDots(step) + '</div>';
+
+    if (step === 1) {
+      app.innerHTML =
+        '<section class="guide-shell">' + head +
+        '<div class="guide-intro-card"><span class="eyebrow">' + esc(guideT('eyebrow')) + '</span>' +
+        '<h1>' + esc(guideT('title')) + '</h1><p>' + esc(guideT('intro')) + '</p></div>' +
+        '<div class="guide-goals">' +
+        guideGoalCard('zero', '🌱', 'goalZero', 'goalZeroSub') +
+        guideGoalCard('some', '🧭', 'goalSome', 'goalSomeSub') +
+        guideGoalCard('exam', '🎯', 'goalExam', 'goalExamSub') +
+        '</div>' +
+        '<div class="guide-links"><button type="button" class="guide-skip" data-guide-explore>' + esc(guideT('explore')) + ' →</button></div>' +
+        '<div class="sprint-confetti" id="sprint-confetti" aria-hidden="true"></div>' +
+        '</section>';
+      app.querySelectorAll('[data-guide-goal]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          guideUi.goal = b.getAttribute('data-guide-goal');
+          guideUi.step = 2;
+          try { sprintSfx('correct', 2); } catch (e) { /* sin audio */ }
+          renderGuidedStart();
+        });
+      });
+      app.querySelectorAll('[data-guide-classic], [data-guide-explore]').forEach(function (b) {
+        b.addEventListener('click', guideClassic);
+      });
+      return;
+    }
+
+    if (step === 2) {
+      app.innerHTML =
+        '<section class="guide-shell">' + head +
+        '<div class="guide-intro-card guide-intro-small"><span class="eyebrow">' + esc(guideT('challengeEyebrow')) + '</span>' +
+        '<h1>' + esc(guideT('challengeTitle')) + '</h1><p>' + esc(guideT('challengeIntro')) + '</p></div>' +
+        '<section class="card guide-panel"><div id="guide-challenge"></div></section>' +
+        '<div class="guide-links"><button type="button" class="guide-skip" id="guide-back">← ' + esc(guideT('changeGoal')) + '</button></div>' +
+        '<div class="sprint-confetti" id="sprint-confetti" aria-hidden="true"></div>' +
+        '</section>';
+      app.querySelectorAll('[data-guide-classic]').forEach(function (b) { b.addEventListener('click', guideClassic); });
+      var back = document.getElementById('guide-back');
+      if (back) back.addEventListener('click', function () { guideUi.step = 1; renderGuidedStart(); });
+      var mount = document.getElementById('guide-challenge');
+      runExercises(mount, guideChallenge(), {
+        label: guideT('challengeLabel'),
+        onDone: function () {
+          guideUi.done = true;
+          try { sprintConfetti(true); sprintSfx('finish'); } catch (e) { /* sin audio */ }
+          var box = mount.querySelector('.result');
+          if (box) {
+            box.insertAdjacentHTML('beforeend',
+              '<div class="guide-done"><b>' + esc(guideT('challengeDone')) + '</b><p>' + esc(guideT('challengeDoneText')) + '</p>' +
+              '<button type="button" class="btn primary" id="guide-next">' + esc(guideT('challengeNext')) + '</button></div>');
+            var next = document.getElementById('guide-next');
+            if (next) next.addEventListener('click', function () { guideUi.step = 3; renderGuidedStart(); });
+          }
+        }
+      });
+      return;
+    }
+
+    app.innerHTML =
+      '<section class="guide-shell">' + head +
+      '<div class="guide-unlocked"><span class="guide-unlocked-icon" aria-hidden="true">🎉</span>' +
+      '<div><span class="eyebrow">' + esc(guideT('unlocked')) + '</span><h1>' + esc(guideT('challengeDone')) + '</h1>' +
+      '<p>' + esc(guideT('challengeDoneText')) + '</p></div></div>' +
+      guideMissionHTML() +
+      '<section class="card guide-daily"><h2>' + esc(guideT('dailyTitle')) + '</h2><div class="guide-daily-grid">' +
+      '<div class="guide-daily-item"><span>1</span><b>' + esc(guideT('daily1')) + '</b></div>' +
+      '<div class="guide-daily-item"><span>2</span><b>' + esc(guideT('daily2')) + '</b></div>' +
+      '<div class="guide-daily-item"><span>3</span><b>' + esc(guideT('daily3')) + '</b></div>' +
+      '</div><p class="ex-hint">' + esc(guideT('dailyHint')) + '</p></section>' +
+      '<div class="guide-explore"><div><b>' + esc(guideT('exploreTitle')) + '</b><p>' + esc(guideT('exploreText')) + '</p></div>' +
+      '<button type="button" class="btn ghost" data-guide-classic>' + esc(guideT('exploreCta')) + '</button></div>' +
+      '<div class="sprint-confetti" id="sprint-confetti" aria-hidden="true"></div>' +
+      '</section>';
+    app.querySelectorAll('[data-guide-classic]').forEach(function (b) { b.addEventListener('click', guideClassic); });
+    app.querySelectorAll('[data-guide-go]').forEach(function (a) { a.addEventListener('click', guideDismiss); });
+  }
+
+  function dashCard(href, icon, title, text) {
+    return '<a class="dash-card" href="' + href + '"><span class="dash-card-icon" aria-hidden="true">' + icon + '</span>' +
+      '<span><b>' + esc(title) + '</b><small>' + esc(text) + '</small></span><span class="dash-arrow">→</span></a>';
+  }
+
+  function renderDashboard() {
+    ensureDaily();
+    var done = completedCount();
+    var total = LESSONS.length;
+    var pct = total ? Math.round((done / total) * 100) : 0;
+    var nl = nextLesson();
+    var levels = [
+      { id: 'A0', title: 'Desde cero', sub: 'Alfabeto y primeras frases', href: '#/a0' },
+      { id: 'A1', title: 'Base', sub: 'Presentarte y sobrevivir', href: '#/lecciones/A1' },
+      { id: 'A2', title: 'Vida diaria', sub: 'Compras, ciudad, salud', href: '#/lecciones/A2' },
+      { id: 'B1', title: 'Confianza', sub: 'Trabajo y opiniones', href: '#/lecciones/B1' },
+      { id: 'B2', title: 'Opinión', sub: 'Debatir y matizar', href: '#/lecciones/B2' },
+      { id: 'C1', title: 'Debate', sub: 'Textos y argumentos', href: '#/lecciones/C1' },
+      { id: 'C2', title: 'Matiz', sub: 'Estilo y sutileza', href: '#/lecciones/C2' }
+    ];
+    app.innerHTML =
+      '<div class="dash-shell">' +
+      '<section class="dash-hero"><div class="dash-hero-copy">' +
+      '<span class="eyebrow">Tu panel</span>' +
+      '<h1>' + esc(orgT(done ? 'Sigue donde lo dejaste' : 'Empieza tu ruta')) + '</h1>' +
+      '<p>' + esc(done ? orgT('Ya has completado {done} de {total} lecciones. Tu siguiente paso está aquí.', { done: done, total: total }) : orgT('Elige una lección o practica 5 minutos. Nosotros te marcamos el siguiente paso.')) + '</p>' +
+      '<div class="dash-actions"><a class="btn primary" href="#/leksjon/' + nl.id + '">' + esc(orgT(done ? 'Continuar' : 'Empezar')) + ' · ' + esc(nl.title) + '</a>' +
+      '<a class="btn ghost" href="#/lecciones">Ver lecciones</a></div>' +
+      '<div class="dash-progress"><span>' + esc(orgT('{done} / {total} lecciones', { done: done, total: total })) + '</span><span class="meter"><i style="width:' + pct + '%"></i></span></div>' +
+      '</div><div class="dash-hero-emoji" aria-hidden="true">🧭</div></section>' +
+      dailyPlanHTML() +
+      weeklyMissionsHTML() +
+      '<section class="dash-section"><div class="dash-head"><h2>Tu ruta</h2><a href="#/curso">Ver curso →</a></div>' +
+      '<div class="dash-route">' + levels.map(function (lv) {
+        return '<a class="dash-step" href="' + lv.href + '"><span class="dash-level">' + lv.id + '</span><b>' + esc(lv.title) + '</b><small>' + esc(lv.sub) + '</small></a>';
+      }).join('') + '</div></section>' +
+      '<section class="dash-section"><div class="dash-head"><h2>Practica 5 minutos</h2><a href="#/practicar">Ver todo →</a></div>' +
+      '<div class="dash-grid">' +
+      dashCard('#/repaso', '🔁', 'Repaso', 'Los errores que has fallado') +
+      dashCard('#/frases/diario', '🗣️', '1.000 frases', 'Frases reales con audio') +
+      dashCard('#/juegos', '🎮', 'Juegos', 'Norsk Sprint y memoria') +
+      dashCard('#/pronunciacion', '🎙️', 'Pronunciación', 'Escucha, repite y compara') +
+      '</div></section>' +
+      '<section class="dash-section"><div class="dash-head"><h2>Explora</h2><a href="#/inmersion">Ver todo →</a></div>' +
+      '<div class="dash-grid">' +
+      dashCard('#/historien', '📖', 'Historia', 'Lucía i Oslo') +
+      dashCard('#/robinson', '🏝️', 'Robinson', 'La isla y la aventura') +
+      dashCard('#/samtaler', '☕', 'Diálogos', 'Noruego cotidiano') +
+      dashCard('#/meldinger', '📱', 'Mensajes', 'Chats reales') +
+      '</div></section>' +
+      '<div class="dash-foot"><button type="button" class="guide-skip" id="dash-classic">Ver portada clásica</button></div>' +
+      '</div>';
+    bindDailyPlan();
+    bindWeeklyMissions();
+    refreshInstallUI();
+    var btn = document.getElementById('dash-classic');
+    if (btn) btn.addEventListener('click', function () { window.location.href = window.location.pathname + '?classic=1#/'; });
+  }
+
+  function hubCard(href, icon, title, text, meta) {
+    return '<a class="hub-card" href="' + href + '"><span class="hub-icon" aria-hidden="true">' + icon + '</span>' +
+      '<span class="hub-copy"><b>' + esc(title) + '</b><small>' + esc(text) + '</small>' +
+      (meta ? '<span class="hub-meta">' + esc(meta) + '</span>' : '') + '</span><span class="hub-arrow">→</span></a>';
+  }
+
+  var HUBS = {
+    curso: {
+      icon: '📚', eyebrow: 'Curso', title: 'Aprende noruego paso a paso',
+      intro: 'La ruta principal: desde cero hasta B2, con lecciones, gramática y guías.',
+      cards: [
+        ['#/a0', '🔤', 'A0 · Desde cero', 'Alfabeto, sonidos y primeras frases.', '8 ejercicios'],
+        ['#/lecciones', '📚', 'Lecciones', '15 lecciones A1–C2 con texto, audio y ejercicios.', '15 lecciones'],
+        ['#/gramatica', '🧩', 'Gramática', '30 temas con reglas, ejemplos y práctica.', '240 ejercicios'],
+        ['/guias/', '🧭', 'Guías', 'Consejos para vivir, trabajar y estudiar en Noruega.', 'Guías']
+      ]
+    },
+    practicar: {
+      icon: '🏋️', eyebrow: 'Practicar', title: 'Entrena lo que ya sabes',
+      intro: 'Ejercicios cortos para hoy: frases, repaso, conversación, juegos y pronunciación.',
+      cards: [
+        ['#/frases', '💬', 'Frasebank', '1.500 frases del curso y de la vida diaria.', 'Rondas de 10'],
+        ['#/frases/diario', '🗣️', '1.000 frases diarias', 'Frases por situaciones, con audio.', '20 categorías'],
+        ['#/repaso', '🔁', 'Repaso', 'Los errores que has fallado, para no repetirlos.', 'Tus fallos'],
+        ['#/pronunciacion', '🎙️', 'Pronunciación', 'Escucha, repite y compara con el micrófono.', '27 frases'],
+        ['#/snakk', '🗨️', 'Snakk', 'Conversaciones guiadas por voz.', '4 escenarios'],
+        ['#/juegos', '🎮', 'Juegos', 'Norsk Sprint, memoria y crucigrama.', '3 juegos']
+      ]
+    },
+    vocabulario: {
+      icon: '🔑', eyebrow: 'Vocabulario', title: 'Palabras, verbos y expresiones',
+      intro: 'Todo el vocabulario del curso, organizado por temas y con audio.',
+      cards: [
+        ['#/kjerneord', '🔑', 'Kjerneord', '900 palabras clave en 9 paquetes.', '900 palabras'],
+        ['#/verbos', '🏃', 'Verbos', '200 verbos esenciales con conjugación.', '200 verbos'],
+        ['#/flashcards', '🃏', 'Flashcards', 'Vocabulario con repaso espaciado.', 'Por temas'],
+        ['#/kort', '📇', 'Kort', 'Baraja inteligente y tarjetas propias.', 'Swipe'],
+        ['#/kroppen', '🧍', 'Cuerpo y salud', 'Partes, síntomas y consulta médica.', '34 partes'],
+        ['#/coloquial', '🗯️', 'Coloquial', '30 expresiones con registro y ejemplo.', '30 expresiones']
+      ]
+    },
+    inmersion: {
+      icon: '🌍', eyebrow: 'Inmersión', title: 'Lee, escucha y disfruta',
+      intro: 'Contenido real para acostumbrar el oído y ver el noruego en contexto.',
+      cards: [
+        ['#/historien', '📖', 'Historia: Lucía i Oslo', '6 capítulos con audio y ejercicios.', '6 capítulos'],
+        ['#/robinson', '🏝️', 'Robinson Crusoe', 'La adaptación con escenas 3D.', '5 capítulos'],
+        ['#/samtaler', '☕', 'Diálogos', '7 conversaciones cotidianas con audio.', '7 diálogos'],
+        ['#/meldinger', '📱', 'Mensajes', 'Chats de WhatsApp con abreviaturas.', '4 grupos'],
+        ['#/tull', '😂', 'Humor', 'Ejercicios absurdos para no dormirte.', '6 packs'],
+        ['#/coloquial', '🗯️', 'Coloquial', 'Expresiones que no salen en los libros.', '30 expresiones']
+      ]
+    },
+    examen: {
+      icon: '🎯', eyebrow: 'Examen', title: 'Mide tu nivel y prepárate',
+      intro: 'Primero descubre dónde estás; después entrena con simulacros como el Norskprøve.',
+      cards: [
+        ['#/nivel', '🧭', 'Test de nivel', '18 preguntas para saber por dónde empezar.', '18 preguntas'],
+        ['#/eksamen', '📝', 'Simulacros Norskprøve', 'A1, A2, B1 y B2 con lectura, listening, writing y speaking.', '4 niveles'],
+        ['#/progreso', '📊', 'Mi progreso', 'Racha, XP, logros y estadísticas.', 'Tu avance']
+      ]
+    }
+  };
+
+  function renderHub(id) {
+    var hub = HUBS[id];
+    if (!hub) { renderHome(); return; }
+    var active = id;
+    app.innerHTML =
+      '<div class="crumbs"><a href="#/">' + esc(t('crumb.home')) + '</a> <span>›</span> <span>' + esc(hub.eyebrow) + '</span></div>' +
+      '<section class="hub-hero"><div><span class="eyebrow">' + esc(hub.eyebrow) + '</span>' +
+      '<h1>' + esc(hub.title) + '</h1><p>' + esc(hub.intro) + '</p></div>' +
+      '<div class="hub-hero-icon" aria-hidden="true">' + hub.icon + '</div></section>' +
+      '<div class="hub-grid">' + hub.cards.map(function (c) {
+        return hubCard(c[0], c[1], c[2], c[3], c[4]);
+      }).join('') + '</div>';
+  }
+
   function renderHome() {
+    var classic = /[?&]classic=1/.test(window.location.search || '');
+    var panel = /[?&]home=panel/.test(window.location.search || '');
+    var guidedDismissed = false;
+    try { guidedDismissed = localStorage.getItem('nk-guide-dismissed') === '1'; } catch (e) { /* modo privado */ }
+    if (classic) { renderClassicHome(); return; }
+    if (panel) { renderDashboard(); return; }
+    if (!guidedDismissed && completedCount() === 0) { renderGuidedStart(); return; }
+    renderDashboard();
+  }
+
+  function renderClassicHome() {
     var done = completedCount();
     var total = LESSONS.length;
     var pct = Math.round((done / total) * 100);
@@ -9336,28 +9662,12 @@
     clearExamTimer();
     window.scrollTo({ top: 0, behavior: 'auto' });
 
-    var active = (name === 'lecciones' || name === 'leksjon') ? 'lessons'
-      : name === 'kjerneord' ? 'core'
-        : name === 'gramatica' ? 'grammar'
-        : name === 'verbos' ? 'verbos'
-        : name === 'flashcards' ? 'flashcards'
-        : name === 'pronunciacion' ? 'pron'
-        : name === 'kort' ? 'kort'
-        : name === 'snakk' ? 'snakk'
-        : name === 'frases' ? 'frases'
-        : name === 'historien' ? 'stories'
-        : name === 'robinson' ? 'robinson'
-        : name === 'a0' ? 'a0'
-        : name === 'juegos' ? 'games'
-        : name === 'coloquial' ? 'coloquial'
-      : name === 'repaso' ? 'review'
-        : name === 'tull' ? 'fun'
-          : name === 'eksamen' ? 'exam'
-            : (name === 'samtaler' || name === 'samtale') ? 'dialogues'
-              : (name === 'meldinger' || name === 'melding') ? 'chats'
-                : name === 'kroppen' ? 'body'
-                  : (name === 'app' || name === 'progreso' || name === 'nivel' || name === 'trener') ? ''
-                    : 'home';
+    var active = (name === 'curso' || name === 'lecciones' || name === 'leksjon' || name === 'a0' || name === 'gramatica') ? 'curso'
+      : (name === 'practicar' || name === 'frases' || name === 'repaso' || name === 'pronunciacion' || name === 'snakk' || name === 'juegos' || name === 'trener') ? 'practicar'
+        : (name === 'vocabulario' || name === 'kjerneord' || name === 'verbos' || name === 'flashcards' || name === 'kort' || name === 'kroppen' || name === 'coloquial') ? 'vocabulario'
+          : (name === 'inmersion' || name === 'historien' || name === 'robinson' || name === 'samtaler' || name === 'samtale' || name === 'meldinger' || name === 'melding' || name === 'tull') ? 'inmersion'
+            : (name === 'examen' || name === 'eksamen' || name === 'nivel' || name === 'progreso') ? 'examen'
+              : (name === 'app' || name === 'panel') ? '' : 'home';
     document.querySelectorAll('.nav a').forEach(function (a) {
       a.classList.toggle('active', a.dataset.route === active);
     });
@@ -9375,7 +9685,11 @@
       if (moreToggle) moreToggle.setAttribute('aria-expanded', 'false');
     }
 
-    if (name === 'leksjon') {
+    if (name === 'curso' || name === 'practicar' || name === 'vocabulario' || name === 'inmersion' || name === 'examen') {
+      renderHub(name);
+    } else if (name === 'panel') {
+      renderDashboard();
+    } else if (name === 'leksjon') {
       var lesson = LESSONS.find(function (l) { return l.id === arg; });
       renderLesson(lesson || LESSONS[0]);
     } else if (name === 'lecciones') {
@@ -9454,10 +9768,15 @@
       else renderExam();
     } else if (name === 'repaso') {
       renderReview();
+    } else if (name === 'empieza') {
+      guideReset();
+      renderGuidedStart();
     } else {
       renderHome();
     }
 
+    localizeOrg(app);
+    localizeOrg(document.querySelector('.nav'));
     refreshHud();
   }
 

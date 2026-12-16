@@ -382,7 +382,7 @@ console.log('Cadenas únicas traducibles :', translatable.length, '\n');
 
 let failed = false;
 
-for (const [label, file, globalName] of LANGS) {
+for (const [label, file, globalName, scope] of LANGS) {
   let MAP = {};
   try {
     const ctx = { window: {} };
@@ -395,13 +395,15 @@ for (const [label, file, globalName] of LANGS) {
     continue;
   }
 
-  const missing = translatable.filter((s) => !(s in MAP));
+  const target = scope ? translatable.filter((s) => byString.get(s).some((p) => scope(p))) : translatable;
+  const missing = target.filter((s) => !(s in MAP));
   const unused = Object.keys(MAP).filter((s) => !byString.has(s));
   const empty = Object.entries(MAP).filter(([, v]) => !String(v || '').trim());
-  const identical = translatable.filter((s) => MAP[s] === s && !NO.has(s));
+  const identical = target.filter((s) => MAP[s] === s && !NO.has(s));
 
   console.log(`── ${label} (${file})`);
   console.log('  Traducciones en el mapa    :', Object.keys(MAP).length);
+  console.log('  Cadenas exigidas           :', target.length);
   console.log('  Sin traducir               :', missing.length);
   if (unused.length) console.log('  Traducciones sin uso       :', unused.length);
   if (empty.length) console.log('  Traducciones vacías        :', empty.length);
