@@ -2708,6 +2708,572 @@ window.COURSE = {
           explain: '«Time» es la cita, «flytte» es cambiarla y «gratis» responde a la duda del precio.'
         }
       ]
+    },
+    {
+      "id": "naboene",
+      "image": "assets/img/dialogues/oppgangen.svg",
+      "imageAlt": "Dos vecinos hablando en el portal antes de un dugnad",
+      "emoji": "🏘️",
+      "level": "A2",
+      "title": "Naboene",
+      "subtitle": "Dugnad, kaffe y dos minutos de charla",
+      "intro": "Es sábado por la mañana. El vecino llama a la puerta: hoy toca dugnad en el edificio. Una conversación corta, práctica y muy noruega.",
+      "lines": [
+        {
+          "who": "Nabo",
+          "no": "Hei! Har du et øyeblikk?",
+          "es": "¡Hola! ¿Tienes un momento?"
+        },
+        {
+          "who": "Du",
+          "no": "Ja, selvfølgelig. Hva skjer?",
+          "es": "Sí, claro. ¿Qué pasa?"
+        },
+        {
+          "who": "Nabo",
+          "no": "I dag har vi dugnad i oppgangen. Vi skal rydde og male kjelleren.",
+          "es": "Hoy tenemos dugnad en el portal. Vamos a ordenar y pintar el sótano."
+        },
+        {
+          "who": "Du",
+          "no": "Å, jeg visste ikke det. Når begynner dere?",
+          "es": "Ah, no lo sabía. ¿Cuándo empezáis?"
+        },
+        {
+          "who": "Nabo",
+          "no": "Klokka ti. Har du mulighet til å hjelpe en time eller to?",
+          "es": "A las diez. ¿Tienes posibilidad de ayudar una hora o dos?"
+        },
+        {
+          "who": "Du",
+          "no": "Ja, det kan jeg. Hva skal jeg ta med?",
+          "es": "Sí, puedo. ¿Qué tengo que llevar?"
+        },
+        {
+          "who": "Nabo",
+          "no": "Bare gode sko og en gammel genser. Etterpå spiser vi kake sammen.",
+          "es": "Solo buenos zapatos y un jersey viejo. Después comemos tarta juntos."
+        },
+        {
+          "who": "Du",
+          "no": "Så koselig! Jeg kommer klokka ti.",
+          "es": "¡Qué bien! Vengo a las diez."
+        }
+      ],
+      "vocab": [
+        {
+          "no": "dugnad",
+          "es": "trabajo comunitario"
+        },
+        {
+          "no": "oppgang",
+          "es": "portal"
+        },
+        {
+          "no": "kjeller",
+          "es": "sótano"
+        },
+        {
+          "no": "male",
+          "es": "pintar"
+        },
+        {
+          "no": "rydde",
+          "es": "ordenar"
+        },
+        {
+          "no": "mulighet",
+          "es": "posibilidad"
+        },
+        {
+          "no": "ta med",
+          "es": "llevar"
+        },
+        {
+          "no": "genser",
+          "es": "jersey"
+        },
+        {
+          "no": "kake",
+          "es": "tarta"
+        },
+        {
+          "no": "sammen",
+          "es": "juntos"
+        }
+      ],
+      "phrases": [
+        {
+          "no": "Har du et øyeblikk?",
+          "es": "¿Tienes un momento?"
+        },
+        {
+          "no": "Når begynner dere?",
+          "es": "¿Cuándo empezáis?"
+        },
+        {
+          "no": "Hva skal jeg ta med?",
+          "es": "¿Qué tengo que llevar?"
+        },
+        {
+          "no": "Så koselig!",
+          "es": "¡Qué bien!"
+        }
+      ],
+      "tip": "«Dugnad» es el trabajo comunitario voluntario del edificio o del barrio: pintar, ordenar, limpiar... y después café y tarta. Participar es una señal de buena vecindad; no hace falta hablar mucho.",
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "¿Qué van a hacer hoy en el edificio?",
+          "options": [
+            "Pintar y ordenar el sótano",
+            "Cambiar las ventanas",
+            "Preparar una fiesta",
+            "Limpiar el ascensor"
+          ],
+          "answer": 0,
+          "explain": "El vecino dice que van a ordenar y pintar el sótano."
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa la frase:",
+          "sentence": "Har du ___ til å hjelpe en time?",
+          "answers": [
+            "mulighet"
+          ],
+          "bank": [
+            "mulighet",
+            "lyst",
+            "plikt"
+          ],
+          "es": "¿Tienes posibilidad de ayudar una hora?",
+          "explain": "«Ha mulighet til å» = tener posibilidad de."
+        },
+        {
+          "type": "order",
+          "prompt": "Ordena la frase:",
+          "words": [
+            "Etterpå",
+            "spiser",
+            "vi",
+            "kake",
+            "sammen."
+          ],
+          "es": "Después comemos tarta juntos.",
+          "explain": "«Etterpå» + verbo + sujeto."
+        },
+        {
+          "type": "listen",
+          "audio": "Når begynner dere?",
+          "es": "¿Cuándo empezáis?",
+          "explain": "«Når begynner...?» es la pregunta básica para una hora de inicio."
+        },
+        {
+          "type": "match",
+          "prompt": "Empareja el vocabulario:",
+          "pairs": [
+            {
+              "a": "dugnad",
+              "b": "trabajo comunitario"
+            },
+            {
+              "a": "oppgang",
+              "b": "portal"
+            },
+            {
+              "a": "kjeller",
+              "b": "sótano"
+            },
+            {
+              "a": "male",
+              "b": "pintar"
+            },
+            {
+              "a": "genser",
+              "b": "jersey"
+            }
+          ],
+          "explain": "Cinco palabras clave de la conversación."
+        }
+      ]
+    },
+    {
+      "id": "lunsj",
+      "image": "assets/img/dialogues/jobben.svg",
+      "imageAlt": "Compañeros de trabajo comiendo en la oficina",
+      "emoji": "🥪",
+      "level": "B1",
+      "title": "Lunsj på jobben",
+      "subtitle": "Matpakke, fin de semana y cabaña",
+      "intro": "Es mediodía en la oficina. Lucía abre su matpakke y sus compañeros empiezan la conversación más noruega del mundo: qué llevas de comer y qué harás este fin de semana.",
+      "lines": [
+        {
+          "who": "Kollega",
+          "no": "Så godt det ser ut! Hva har du med i dag?",
+          "es": "¡Qué buena pinta! ¿Qué traes hoy?"
+        },
+        {
+          "who": "Du",
+          "no": "Jeg har bare en matpakke med brød og ost.",
+          "es": "Solo traigo un matpakke con pan y queso."
+        },
+        {
+          "who": "Kollega",
+          "no": "Det er klassisk. Jeg har rester fra i går.",
+          "es": "Es un clásico. Yo traigo sobras de ayer."
+        },
+        {
+          "who": "Du",
+          "no": "Har du hatt en fin helg?",
+          "es": "¿Has tenido un buen fin de semana?"
+        },
+        {
+          "who": "Kollega",
+          "no": "Ja, veldig fin. Vi var på hytta med barna.",
+          "es": "Sí, muy bueno. Estuvimos en la cabaña con los niños."
+        },
+        {
+          "who": "Du",
+          "no": "Så deilig! Var det fint vær?",
+          "es": "¡Qué bien! ¿Hizo buen tiempo?"
+        },
+        {
+          "who": "Kollega",
+          "no": "Det regnet på lørdag, men søndag var helt nydelig. Skal du noe i helga?",
+          "es": "Llovió el sábado, pero el domingo estuvo precioso. ¿Tienes planes para el fin de semana?"
+        },
+        {
+          "who": "Du",
+          "no": "Jeg skal bare slappe av og gå en tur hvis det blir sol.",
+          "es": "Solo voy a descansar y dar un paseo si sale el sol."
+        }
+      ],
+      "vocab": [
+        {
+          "no": "matpakke",
+          "es": "fiambrera, comida de casa"
+        },
+        {
+          "no": "lunsj",
+          "es": "almuerzo"
+        },
+        {
+          "no": "kollega",
+          "es": "compañero de trabajo"
+        },
+        {
+          "no": "rester",
+          "es": "sobras"
+        },
+        {
+          "no": "hytte",
+          "es": "cabaña"
+        },
+        {
+          "no": "deilig",
+          "es": "delicioso, genial"
+        },
+        {
+          "no": "nydelig",
+          "es": "precioso, riquísimo"
+        },
+        {
+          "no": "slappe av",
+          "es": "descansar"
+        },
+        {
+          "no": "gå en tur",
+          "es": "dar un paseo"
+        },
+        {
+          "no": "helg",
+          "es": "fin de semana"
+        }
+      ],
+      "phrases": [
+        {
+          "no": "Hva har du med i dag?",
+          "es": "¿Qué traes hoy?"
+        },
+        {
+          "no": "Har du hatt en fin helg?",
+          "es": "¿Has tenido un buen fin de semana?"
+        },
+        {
+          "no": "Så deilig!",
+          "es": "¡Qué bien!"
+        },
+        {
+          "no": "Skal du noe i helga?",
+          "es": "¿Tienes planes para el fin de semana?"
+        }
+      ],
+      "tip": "El «matpakke» (pan con algo) es parte de la cultura laboral. El almuerzo suele ser corto, pero el viernes se habla del fin de semana: «Skal du noe i helga?» y «Har du hatt en fin helg?» son preguntas casi obligatorias.",
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "¿Qué lleva Lucía de comer?",
+          "options": [
+            "Un matpakke con pan y queso",
+            "Sobras de ayer",
+            "Una sopa",
+            "Solo café"
+          ],
+          "answer": 0,
+          "explain": "Lucía dice que lleva un matpakke con brød og ost."
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa la frase:",
+          "sentence": "Vi var på ___ med barna.",
+          "answers": [
+            "hytta"
+          ],
+          "bank": [
+            "hytta",
+            "jobben",
+            "skolen"
+          ],
+          "es": "Estuvimos en la cabaña con los niños.",
+          "explain": "«På hytta» = en la cabaña."
+        },
+        {
+          "type": "order",
+          "prompt": "Ordena la frase:",
+          "words": [
+            "Har",
+            "du",
+            "hatt",
+            "en",
+            "fin",
+            "helg?"
+          ],
+          "es": "¿Has tenido un buen fin de semana?",
+          "explain": "Perfecto compuesto: har + participio."
+        },
+        {
+          "type": "listen",
+          "audio": "Skal du noe i helga?",
+          "es": "¿Tienes planes para el fin de semana?",
+          "explain": "«Skal du noe...?» es la pregunta clásica de viernes."
+        },
+        {
+          "type": "match",
+          "prompt": "Empareja el vocabulario:",
+          "pairs": [
+            {
+              "a": "matpakke",
+              "b": "fiambrera"
+            },
+            {
+              "a": "rester",
+              "b": "sobras"
+            },
+            {
+              "a": "hytte",
+              "b": "cabaña"
+            },
+            {
+              "a": "deilig",
+              "b": "genial"
+            },
+            {
+              "a": "slappe av",
+              "b": "descansar"
+            }
+          ],
+          "explain": "Cinco palabras clave del almuerzo noruego."
+        }
+      ]
+    },
+    {
+      "id": "helgen",
+      "image": "assets/img/dialogues/kafeen.svg",
+      "imageAlt": "Dos amigas hablando de planes en una cafetería",
+      "emoji": "🎒",
+      "level": "B1",
+      "title": "Helgeplaner",
+      "subtitle": "Viernes, planes y una invitación",
+      "intro": "Es viernes por la tarde en una cafetería. Ingrid y Lucía hablan del fin de semana: una invitación, una caminata y la posibilidad de ir a una cabaña.",
+      "lines": [
+        {
+          "who": "Ingrid",
+          "no": "Endelig fredag! Har du noen planer i helga?",
+          "es": "¡Por fin viernes! ¿Tienes planes para el fin de semana?"
+        },
+        {
+          "who": "Lucía",
+          "no": "Ikke ennå. Kanskje jeg bare skal slappe av.",
+          "es": "Todavía no. Quizá solo descanse."
+        },
+        {
+          "who": "Ingrid",
+          "no": "Skal vi gå en tur på lørdag? Været skal bli fint.",
+          "es": "¿Vamos a dar un paseo el sábado? El tiempo va a ser bueno."
+        },
+        {
+          "who": "Lucía",
+          "no": "Det høres deilig ut. Hvor skal vi gå?",
+          "es": "Suena muy bien. ¿Por dónde vamos?"
+        },
+        {
+          "who": "Ingrid",
+          "no": "Vi kan ta t-banen til Sognsvann og gå rundt vannet.",
+          "es": "Podemos coger el metro hasta Sognsvann y rodear el lago."
+        },
+        {
+          "who": "Lucía",
+          "no": "Perfekt. Har du vært der før?",
+          "es": "Perfecto. ¿Has estado allí antes?"
+        },
+        {
+          "who": "Ingrid",
+          "no": "Ja, mange ganger. Forresten, noen venner skal på hytta neste helg. Vil du bli med?",
+          "es": "Sí, muchas veces. Por cierto, unos amigos van a la cabaña el próximo fin de semana. ¿Quieres venir?"
+        },
+        {
+          "who": "Lucía",
+          "no": "Så koselig! Ja, gjerne. Si meg når dere drar.",
+          "es": "¡Qué bien! Sí, con gusto. Dime cuándo vais."
+        }
+      ],
+      "vocab": [
+        {
+          "no": "helg",
+          "es": "fin de semana"
+        },
+        {
+          "no": "planer",
+          "es": "planes"
+        },
+        {
+          "no": "slappe av",
+          "es": "descansar"
+        },
+        {
+          "no": "gå en tur",
+          "es": "dar un paseo"
+        },
+        {
+          "no": "vær",
+          "es": "tiempo"
+        },
+        {
+          "no": "t-bane",
+          "es": "metro"
+        },
+        {
+          "no": "vann",
+          "es": "lago, agua"
+        },
+        {
+          "no": "rundt",
+          "es": "alrededor de"
+        },
+        {
+          "no": "forresten",
+          "es": "por cierto"
+        },
+        {
+          "no": "bli med",
+          "es": "venir, apuntarse"
+        }
+      ],
+      "phrases": [
+        {
+          "no": "Har du noen planer i helga?",
+          "es": "¿Tienes planes para el fin de semana?"
+        },
+        {
+          "no": "Skal vi gå en tur?",
+          "es": "¿Vamos a dar un paseo?"
+        },
+        {
+          "no": "Det høres deilig ut.",
+          "es": "Suena muy bien."
+        },
+        {
+          "no": "Vil du bli med?",
+          "es": "¿Quieres venir?"
+        }
+      ],
+      "tip": "En Noruega los planes del fin de semana se hablan desde el jueves o el viernes. «Skal vi...?» invita a hacer algo; «Vil du bli med?» invita a acompañar. «Sognsvann» es un lago muy popular para caminar cerca de Oslo.",
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "¿Qué planes tienen para el sábado?",
+          "options": [
+            "Ir a Sognsvann",
+            "Ir al cine",
+            "Trabajar",
+            "Quedarse en casa"
+          ],
+          "answer": 0,
+          "explain": "Ingrid propone ir a Sognsvann y caminar alrededor del lago."
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa la invitación:",
+          "sentence": "Vil du ___ med på hytta?",
+          "answers": [
+            "bli"
+          ],
+          "bank": [
+            "bli",
+            "gå",
+            "ta"
+          ],
+          "es": "¿Quieres venir a la cabaña?",
+          "explain": "«Bli med» = venir, apuntarse."
+        },
+        {
+          "type": "order",
+          "prompt": "Ordena la frase:",
+          "words": [
+            "Har",
+            "du",
+            "noen",
+            "planer",
+            "i",
+            "helga?"
+          ],
+          "es": "¿Tienes planes para el fin de semana?",
+          "explain": "«Noen planer» = algunos planes."
+        },
+        {
+          "type": "listen",
+          "audio": "Det høres deilig ut.",
+          "es": "Suena muy bien.",
+          "explain": "«Høres ... ut» = suena."
+        },
+        {
+          "type": "match",
+          "prompt": "Empareja el vocabulario:",
+          "pairs": [
+            {
+              "a": "helg",
+              "b": "fin de semana"
+            },
+            {
+              "a": "gå en tur",
+              "b": "dar un paseo"
+            },
+            {
+              "a": "t-bane",
+              "b": "metro"
+            },
+            {
+              "a": "vann",
+              "b": "lago"
+            },
+            {
+              "a": "bli med",
+              "b": "apuntarse"
+            }
+          ],
+          "explain": "Cinco palabras clave de los planes de fin de semana."
+        }
+      ]
     }
   ],
 
@@ -5472,6 +6038,358 @@ window.COURSE = {
             final: true
           }
         }
+      },
+      {
+        "id": "nabo",
+        "emoji": "🏘️",
+        "level": "A2",
+        "title": "Naboene",
+        "subtitle": "Habla con tu vecino antes del dugnad",
+        "intro": "Es sábado por la mañana y tu vecino llama a la puerta. Hoy hay dugnad en el edificio. Escucha, responde y acepta ayudar.",
+        "place": "Oppgangen",
+        "role": "Vecino",
+        "start": "greet",
+                "goals": ["Saludar y responder al vecino.", "Entender qué es un dugnad.", "Aceptar ayudar y preguntar qué llevar."],
+        "goalsEn": ["Greet your neighbour and answer.", "Understand what a dugnad is.", "Agree to help and ask what to bring."],
+        "goalsFa": ["به همسایه سلام کن و جواب بده.", "بفهم دوگناد چیست.", "قبول کن کمک کنی و بپرس چه چیزی بیاوری."],
+"nodes": {
+          "greet": {
+            "npc": "Hei! Har du et øyeblikk?",
+            "variants": [
+              "Hei! Har du litt tid?",
+              "Unnskyld, har du et øyeblikk?"
+            ],
+            "es": "¡Hola! ¿Tienes un momento?",
+            "prompt": "Responde que sí y pregunta qué pasa.",
+            "hint": "Ja, selvfølgelig. Hva skjer?",
+            "accept": [
+              {
+                "keys": [
+                  "ja",
+                  "selvfølgelig",
+                  "hva",
+                  "skjer"
+                ],
+                "next": "dugnad"
+              }
+            ],
+            "en": "Hello! Do you have a moment?",
+            "fa": "سلام! یک لحظه فرصت دارید؟",
+            "promptEn": "He answers yes and asks what's wrong.",
+            "promptFa": "جواب می دهد بله و می پرسد چه مشکلی دارد.",
+            "hintEn": "Ha, selvfølgelig. Hva skjer?",
+            "hintFa": "ها، selvfølgelig. Hva skjer؟"
+          },
+          "dugnad": {
+            "npc": "I dag har vi dugnad i oppgangen. Vi skal rydde og male kjelleren.",
+            "variants": [
+              "I dag er det dugnad i oppgangen. Vi skal rydde og male kjelleren.",
+              "Vi har dugnad i dag. Skal vi rydde og male kjelleren sammen?"
+            ],
+            "es": "Hoy tenemos dugnad en el portal. Vamos a ordenar y pintar el sótano.",
+            "prompt": "Pregunta a qué hora empiezan.",
+            "hint": "Når begynner dere?",
+            "accept": [
+              {
+                "keys": [
+                  "når",
+                  "begynner",
+                  "klokka",
+                  "tid"
+                ],
+                "next": "help"
+              }
+            ],
+            "en": "Today we have dugnad in the portal. We are going to tidy up and paint the basement.",
+            "fa": "امروز ما در پورتال جستجو کردیم. زیرزمین را مرتب می کنیم و رنگ می کنیم.",
+            "promptEn": "Ask what time they start.",
+            "promptFa": "بپرسید چه ساعتی شروع می کنند.",
+            "hintEn": "Når begynner dere?",
+            "hintFa": "Når begynner dere?"
+          },
+          "help": {
+            "npc": "Klokka ti. Har du mulighet til å hjelpe en time eller to?",
+            "variants": [
+              "Klokka ti. Kan du hjelpe en time eller to?",
+              "Vi starter klokka ti. Har du tid til å hjelpe?"
+            ],
+            "es": "A las diez. ¿Tienes posibilidad de ayudar una hora o dos?",
+            "prompt": "Di que sí y pregunta qué llevar.",
+            "hint": "Ja, det kan jeg. Hva skal jeg ta med?",
+            "accept": [
+              {
+                "keys": [
+                  "ja",
+                  "kan",
+                  "hva",
+                  "ta med",
+                  "hjelpe",
+                  "tid"
+                ],
+                "next": "finish"
+              }
+            ],
+            "en": "At ten. Do you have the possibility to help for an hour or two?",
+            "fa": "ساعت ده آیا امکان کمک برای یک یا دو ساعت را دارید؟",
+            "promptEn": "Say yes and ask what to bring.",
+            "promptFa": "بله بگویید و بپرسید چه چیزی بیاورید.",
+            "hintEn": "Ha, det kan jeg. Hva skal jeg ta med?",
+            "hintFa": "ها، دت کان جگ. Hva skal jeg ta med؟"
+          },
+          "finish": {
+            "npc": "Bare gode sko og en gammel genser. Etterpå spiser vi kake sammen.",
+            "variants": [
+              "Ta med gode sko og en gammel genser. Etterpå spiser vi kake.",
+              "Bare gode sko og en gammel genser. Vi ses klokka ti!"
+            ],
+            "es": "Solo buenos zapatos y un jersey viejo. Después comemos tarta juntos.",
+            "final": true,
+            "en": "Just good shoes and an old sweater. Then we eat cake together.",
+            "fa": "فقط کفش خوب و یک پلیور قدیمی. بعد با هم کیک می خوریم."
+          }
+        },
+        "subtitleEn": "Talk to your neighbor before dugnad",
+        "subtitleFa": "پیش از دوگناد با همسایه‌ات صحبت کن",
+        "introEn": "It's Saturday morning and your neighbor knocks on the door. Today there is dugnad in the building. Listen, respond and agree to help.",
+        "introFa": "صبح شنبه است و همسایه‌ات در می‌زند. امروز در ساختمان دوگناد داریم. گوش کن، جواب بده و قبول کن کمک کنی.",
+        "roleEn": "Neighbour",
+        "roleFa": "همسایه"
+      },
+      {
+        "id": "lunsj",
+        "emoji": "🥪",
+        "level": "B1",
+        "title": "Lunsj på jobben",
+        "subtitle": "Habla con un compañero mientras comes",
+        "intro": "Es mediodía en la oficina. Tu compañero abre su matpakke y empieza a hablar del fin de semana. Responde, pregunta y descubre sus planes.",
+        "place": "Kontoret",
+        "role": "Compañero de trabajo",
+        "start": "greet",
+                "goals": ["Decir qué traes de comer.", "Hablar del fin de semana.", "Reaccionar y preguntar por los planes del otro."],
+        "goalsEn": ["Say what you brought for lunch.", "Talk about your weekend.", "React and ask about the other person’s plans."],
+        "goalsFa": ["بگو برای ناهار چه آورده‌ای.", "دربارهٔ آخر هفته صحبت کن.", "واکنش نشان بده و دربارهٔ برنامه‌های طرف مقابل بپرس."],
+"nodes": {
+          "greet": {
+            "npc": "Så godt det ser ut! Hva har du med i dag?",
+            "variants": [
+              "Det ser godt ut! Hva har du med?",
+              "Mmm, det lukter godt. Hva har du i matpakka?"
+            ],
+            "es": "¡Qué buena pinta! ¿Qué traes hoy?",
+            "prompt": "Responde qué traes para comer.",
+            "hint": "Jeg har en matpakke med brød og ost.",
+            "accept": [
+              {
+                "keys": [
+                  "matpakke",
+                  "brød",
+                  "ost",
+                  "har",
+                  "med"
+                ],
+                "next": "weekend"
+              }
+            ],
+            "en": "How good it looks! What do you bring today?",
+            "fa": "چقدر خوب به نظر می رسد! امروز چی میاری؟",
+            "promptEn": "Answer what you bring to eat.",
+            "promptFa": "پاسخ دهید چه چیزی برای خوردن می آورید.",
+            "hintEn": "Jeg har en matpakke med brød og ost.",
+            "hintFa": "Jeg har en matpakke med brød og ost."
+          },
+          "weekend": {
+            "npc": "Har du hatt en fin helg?",
+            "variants": [
+              "Hadde du en fin helg?",
+              "Hva gjorde du i helga?"
+            ],
+            "es": "¿Has tenido un buen fin de semana?",
+            "prompt": "Responde y pregunta por la suya.",
+            "hint": "Ja, veldig fin. Og du?",
+            "accept": [
+              {
+                "keys": [
+                  "ja",
+                  "fin",
+                  "helg",
+                  "du",
+                  "bra"
+                ],
+                "next": "cabin"
+              }
+            ],
+            "en": "Have you had a good weekend?",
+            "fa": "آخر هفته خوبی داشته اید؟",
+            "promptEn": "Respond and ask for yours.",
+            "promptFa": "پاسخ دهید و مال خود را بخواهید.",
+            "hintEn": "Ha, veldig end. Og du?",
+            "hintFa": "ها، انتهای بزرگ. اوگ دو؟"
+          },
+          "cabin": {
+            "npc": "Vi var på hytta med barna. Det regnet på lørdag, men søndag var nydelig.",
+            "variants": [
+              "Vi var på hytta. Lørdag regnet det, men søndag var fin.",
+              "Vi var på fjellet med barna. Det var kaldt, men fint."
+            ],
+            "es": "Estuvimos en la cabaña con los niños. Llovió el sábado, pero el domingo estuvo precioso.",
+            "prompt": "Reacciona y pregunta qué hará el próximo fin de semana.",
+            "hint": "Så deilig! Skal du noe i helga?",
+            "accept": [
+              {
+                "keys": [
+                  "deilig",
+                  "helg",
+                  "hva",
+                  "skal",
+                  "hytta",
+                  "fin"
+                ],
+                "next": "finish"
+              }
+            ],
+            "en": "We were in the cabin with the children. It rained on Saturday, but Sunday was beautiful.",
+            "fa": "با بچه ها تو کابین بودیم. شنبه باران آمد، اما یکشنبه زیبا بود.",
+            "promptEn": "React and ask what he will do next weekend.",
+            "promptFa": "واکنش نشان دهید و بپرسید که آخر هفته آینده چه خواهد کرد.",
+            "hintEn": "Så deilig! Skal du noe i helga?",
+            "hintFa": "به همین دلیل! Skal du noe i helga؟"
+          },
+          "finish": {
+            "npc": "Jeg skal bare slappe av og gå en tur hvis det blir sol.",
+            "variants": [
+              "Jeg skal slappe av hjemme. Kanskje en liten tur.",
+              "Ingenting spesielt. Bare slappe av og lese."
+            ],
+            "es": "Solo voy a descansar y dar un paseo si sale el sol.",
+            "final": true,
+            "en": "I'm just going to rest and go for a walk if the sun comes out.",
+            "fa": "من فقط می روم استراحت کنم و اگر آفتاب بیرون بیاید پیاده روی می کنم."
+          }
+        },
+        "subtitleEn": "Talk to a colleague over lunch",
+        "subtitleFa": "هنگام ناهار با همکارت صحبت کن",
+        "introEn": "It's noon at the office. Your partner opens his matpakke and starts talking about the weekend. Answer, ask and discover their plans.",
+        "introFa": "ظهر در دفتر است. شریک زندگی شما matpakke خود را باز می کند و شروع به صحبت در مورد آخر هفته می کند. پاسخ دهید، بپرسید و نقشه های آنها را کشف کنید.",
+        "roleEn": "Colleague",
+        "roleFa": "همکار"
+      },
+      {
+        "id": "helg",
+        "emoji": "🎒",
+        "level": "B1",
+        "title": "Helgeplaner",
+        "subtitle": "Planes de fin de semana con una amiga",
+        "intro": "Es viernes por la tarde en una cafetería. Tu amiga Ingrid te pregunta por el fin de semana y te invita a un plan. Acepta, pregunta y decide.",
+        "place": "Kafeen",
+        "role": "Amiga",
+        "start": "greet",
+                "goals": ["Decir si tienes planes.", "Aceptar una invitación.", "Preguntar adónde vais."],
+        "goalsEn": ["Say whether you have plans.", "Accept an invitation.", "Ask where you are going."],
+        "goalsFa": ["بگو برنامه داری یا نه.", "دعوت را قبول کن.", "بپرس کجا می‌روید."],
+"nodes": {
+          "greet": {
+            "npc": "Endelig fredag! Har du noen planer i helga?",
+            "variants": [
+              "Fredag! Har du planer i helga?",
+              "Endelig helg! Skal du noe i helga?"
+            ],
+            "es": "¡Por fin viernes! ¿Tienes planes para el fin de semana?",
+            "prompt": "Di que todavía no y pregunta por sus planes.",
+            "hint": "Ikke ennå. Hva skal du?",
+            "accept": [
+              {
+                "keys": [
+                  "ikke",
+                  "ennå",
+                  "hva",
+                  "skal",
+                  "du",
+                  "planer"
+                ],
+                "next": "invite"
+              }
+            ],
+            "en": "Finally Friday! Do you have plans for the weekend?",
+            "fa": "بالاخره جمعه! آیا برای آخر هفته برنامه ای دارید؟",
+            "promptEn": "Say no yet and ask about their plans.",
+            "promptFa": "هنوز نه بگویید و در مورد برنامه های آنها بپرسید.",
+            "hintEn": "Ikke ennå. Hva skal du?",
+            "hintFa": "Ikke ennå. Hva skal du"
+          },
+          "invite": {
+            "npc": "Skal vi gå en tur på lørdag? Været skal bli fint.",
+            "variants": [
+              "Skal vi gå en tur på lørdag?",
+              "Vil du bli med på tur på lørdag? Det blir fint vær."
+            ],
+            "es": "¿Vamos a dar un paseo el sábado? El tiempo va a ser bueno.",
+            "prompt": "Acepta y pregunta adónde vais.",
+            "hint": "Det høres deilig ut. Hvor skal vi gå?",
+            "accept": [
+              {
+                "keys": [
+                  "ja",
+                  "deilig",
+                  "hvor",
+                  "gå",
+                  "tur"
+                ],
+                "next": "cabin"
+              }
+            ],
+            "en": "Shall we go for a walk on Saturday? The weather is going to be good.",
+            "fa": "شنبه بریم پیاده روی؟ هوا خوب میشه",
+            "promptEn": "Accept and ask where you are going.",
+            "promptFa": "بپذیرید و بپرسید کجا می روید.",
+            "hintEn": "Det høres deilig ut. Hvor skal vi gå?",
+            "hintFa": "Det høres deilig ut. Hvor skal vi gå?"
+          },
+          "cabin": {
+            "npc": "Vi kan ta t-banen til Sognsvann. Forresten, noen venner skal på hytta neste helg. Vil du bli med?",
+            "variants": [
+              "Vi kan ta t-banen til Sognsvann. Forresten skal noen venner på hytta neste helg. Vil du bli med?",
+              "Vi kan gå rundt Sognsvann. Og neste helg skal noen venner på hytta. Bli med?"
+            ],
+            "es": "Podemos coger el metro hasta Sognsvann. Por cierto, unos amigos van a la cabaña el próximo fin de semana. ¿Quieres venir?",
+            "prompt": "Acepta la invitación.",
+            "hint": "Så koselig! Ja, gjerne.",
+            "accept": [
+              {
+                "keys": [
+                  "ja",
+                  "gjerne",
+                  "koselig",
+                  "bli med",
+                  "hytta"
+                ],
+                "next": "finish"
+              }
+            ],
+            "en": "We can take the metro to Sognsvann. By the way, some friends are going to the cabin next weekend. Do you want to come?",
+            "fa": "می توانیم با مترو به سوگنسوان برسیم. اتفاقاً چند نفر از دوستان آخر هفته آینده به کابین می روند. میخوای بیای؟",
+            "promptEn": "Accept the invitation.",
+            "promptFa": "دعوت را بپذیرید.",
+            "hintEn": "Så koselig! Ha, gjerne.",
+            "hintFa": "پس کوسلیگ! ها، جرنه."
+          },
+          "finish": {
+            "npc": "Supert! Jeg sier fra når vi drar.",
+            "variants": [
+              "Så bra! Jeg sier fra når vi drar.",
+              "Perfekt! Jeg sender deg en melding."
+            ],
+            "es": "¡Genial! Te aviso cuando vayamos.",
+            "final": true,
+            "en": "Brilliant! I'll let you know when we go.",
+            "fa": "درخشان! وقتی رفتیم بهت خبر میدم"
+          }
+        },
+        "subtitleEn": "Weekend plans with a friend",
+        "subtitleFa": "برنامه های آخر هفته با یک دوست",
+        "introEn": "It's Friday afternoon in a coffee shop. Your friend Ingrid asks you about the weekend and invites you to a plan. Accept, ask and decide.",
+        "introFa": "بعد از ظهر جمعه در یک کافی شاپ است. دوستتان اینگرید از شما درباره آخر هفته می پرسد و شما را به برنامه ای دعوت می کند. بپذیرید، بپرسید و تصمیم بگیرید.",
+        "roleEn": "Friend",
+        "roleFa": "دوست"
       }
     ]
   },

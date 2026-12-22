@@ -5,7 +5,7 @@
 Portal para practicar noruego **bokmål** (A1–C2): textos cortos, ejercicios
 interactivos, una sección A0, una referencia de gramática A0–B2, 200 verbos
 esenciales, una historia serializada en siete capítulos, Robinson Crusoe
-adaptado, siete conversaciones cotidianas con audio, cuatro grupos de WhatsApp noruego, seis packs de humor,
+adaptado, diez conversaciones cotidianas con audio, cuatro grupos de WhatsApp noruego, seis packs de humor,
 tablas de palabras y verbos, una sección de noruego coloquial y **cuatro
 simulacros de examen** estilo Norskprøven. HTML +
 CSS + JS puro, sin build y sin backend; Three.js se carga solo en la escena 3D.
@@ -89,10 +89,10 @@ cacheada.
 |---|---|
 | Lecciones | 15 lecciones A1–C2 con página propia (`#/lecciones`): buscador, filtros por nivel, progreso y acceso directo a cada lección |
 | Práctica | 547 ejercicios en 10 formatos, test de nivel de 18 preguntas, entrenador de números, hora y preposiciones y práctica de pronunciación con micrófono |
-| Samtaler | 7 conversaciones cotidianas (A2–B1: portal, cafetería, restaurante, tienda, trabajo, médico y teléfono) con 66 réplicas, audio por línea, traducciones plegables, vocabulario, frases y 35 ejercicios |
+| Samtaler | 10 conversaciones cotidianas (A2–B1: portal, cafetería, restaurante, tienda, trabajo, médico, teléfono, vecinos, almuerzo y planes de fin de semana) con 90 réplicas, audio por línea, traducciones plegables, vocabulario, frases y 50 ejercicios |
 | Frasebank | 1.515 frases reales del curso y de la vida diaria; rondas de 10 con ordenar, completar y significado, filtros por nivel y fuente |
 | Frases diarias | `#/frases/diario`: 1.007 frases de uso cotidiano en 20 categorías (casa, trabajo, compras, salud, transporte, trámites…), con búsqueda, audio y rondas de 10 |
-| Snakk | Conversaciones guiadas por voz en cuatro escenarios (cafetería, médico, casero y entrevista de trabajo): el personaje habla en noruego, el usuario responde por micrófono o texto, con ramas, pistas, traducción, audio y puntuación |
+| Snakk | Conversaciones guiadas por voz en siete escenarios (cafetería, médico, casero, entrevista de trabajo, vecinos, almuerzo y planes de fin de semana): el personaje habla en noruego, el usuario responde por micrófono o texto, con ramas, pistas, traducción, audio y puntuación |
 | A0 | Sección `#/a0` para empezar desde cero: alfabeto, vocales, consonantes, pronunciación, primeras frases y 8 ejercicios |
 | Gramática | Referencia `#/gramatica` A0–B2: 30 temas con reglas, ejemplos con audio, errores típicos y 240 ejercicios; ronda mixta de 20 y reto rápido de 10 |
 | Verbos | 200 verbos esenciales con presente, pasado, perfecto, imperativo, ejemplo, audio y progreso |

@@ -2408,6 +2408,13 @@
     return sc.role || t('snakk.barista');
   }
 
+  function snakkGoals(sc) {
+    var lang = I18N.lang || 'es';
+    var list = lang === 'en' ? (sc.goalsEn || sc.goals) : lang === 'fa' ? (sc.goalsFa || sc.goals) : sc.goals;
+    if (Array.isArray(list) && list.length) return list;
+    return [t('snakk.goal1'), t('snakk.goal2'), t('snakk.goal3')];
+  }
+
   function snakkNodeText(node, key) {
     var lang = I18N.lang || 'es';
     if (lang === 'en') return node[key + 'En'] || node[key] || '';
@@ -2720,7 +2727,7 @@
         '<h2>' + esc(s.scenario.title) + '</h2>' +
         '<p>' + esc(snakkScenarioText(s.scenario, 'intro')) + '</p>' +
         '<div class="snakk-goals"><b>' + esc(t('snakk.goalsTitle')) + '</b><ul>' +
-        '<li>' + esc(t('snakk.goal1')) + '</li><li>' + esc(t('snakk.goal2')) + '</li><li>' + esc(t('snakk.goal3')) + '</li></ul></div>' +
+        snakkGoals(s.scenario).map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul></div>' +
         '<button type="button" class="btn primary" data-snakk-action="start">' + esc(t('snakk.start')) + ' →</button>' +
         '<p class="snakk-start-hint">' + esc(t('snakk.tips')) + '</p></div>';
       return;
@@ -2804,7 +2811,7 @@
       '</section>' +
       '<div class="snakk-layout"><section class="snakk-chat-card" id="snakk-chat"></section>' +
       '<aside class="snakk-side"><div class="card snakk-side-card"><h3>' + esc(t('snakk.goalsTitle')) + '</h3><ul>' +
-      '<li>' + esc(t('snakk.goal1')) + '</li><li>' + esc(t('snakk.goal2')) + '</li><li>' + esc(t('snakk.goal3')) + '</li></ul></div>' +
+      snakkGoals(sc).map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul></div>' +
       '<div class="card snakk-side-card"><h3>' + esc(t('snakk.tipsTitle')) + '</h3><p>' + esc(t('snakk.tips')) + '</p></div></aside></div>' +
       '<div class="sprint-confetti" id="sprint-confetti" aria-hidden="true"></div>';
     bindSnakk();
@@ -7394,7 +7401,7 @@
         ['#/frases/diario', '🗣️', '1.000 frases diarias', 'Frases por situaciones, con audio.', '20 categorías'],
         ['#/repaso', '🔁', 'Repaso', 'Los errores que has fallado, para no repetirlos.', 'Tus fallos'],
         ['#/pronunciacion', '🎙️', 'Pronunciación', 'Escucha, repite y compara con el micrófono.', '27 frases'],
-        ['#/snakk', '🗨️', 'Snakk', 'Conversaciones guiadas por voz.', '4 escenarios'],
+        ['#/snakk', '🗨️', 'Snakk', 'Conversaciones guiadas por voz.', '7 escenarios'],
         ['#/juegos', '🎮', 'Juegos', 'Norsk Sprint, memoria y crucigrama.', '3 juegos']
       ]
     },
@@ -7416,7 +7423,7 @@
       cards: [
         ['#/historien', '📖', 'Historia: Lucía i Oslo', '7 capítulos con audio y ejercicios.', '7 capítulos'],
         ['#/robinson', '🏝️', 'Robinson Crusoe', 'La adaptación con escenas 3D.', '5 capítulos'],
-        ['#/samtaler', '☕', 'Diálogos', '7 conversaciones cotidianas con audio.', '7 diálogos'],
+        ['#/samtaler', '☕', 'Diálogos', '10 conversaciones cotidianas con audio.', '10 diálogos'],
         ['#/meldinger', '📱', 'Mensajes', 'Chats de WhatsApp con abreviaturas.', '4 grupos'],
         ['#/tull', '😂', 'Humor', 'Ejercicios absurdos para no dormirte.', '6 packs'],
         ['#/coloquial', '🗯️', 'Coloquial', 'Expresiones que no salen en los libros.', '30 expresiones']
