@@ -4400,7 +4400,95 @@ window.COURSE = {
           }
         ]
       },
-      { id: '7', num: 7, level: 'B1', emoji: '📦', title: 'Flyttedag', soon: true },
+      {
+        id: '7',
+        num: 7,
+        level: 'B1',
+        emoji: '📦',
+        title: 'Flyttedag',
+        subtitle: 'Mudanza, cajas y una nueva etapa',
+        intro: 'Lucía deja su pequeño piso de Grünerløkka para mudarse a un apartamento más grande con Ingrid. Entre cajas, una escalera estrecha y un sofá que no cabe, descubre que mudarse también es una forma de echar raíces.',
+        place: 'Grünerløkka · Tøyen',
+        places: ['Grünerløkka', 'Tøyen', 'Thorvald Meyers gate', 'Tøyen torg', 'IKEA'],
+        paragraphs: [
+          { no: 'Det er en lørdag i juni, og Lucía skal flytte. Den lille leiligheten på Grünerløkka har vært hennes første hjem i Norge, men nå skal hun og Ingrid dele en større leilighet på Tøyen. De har skrevet kontrakt, og i dag kommer flyttebilen klokka ni.', es: 'Es un sábado de junio y Lucía se muda. El pequeño piso de Grünerløkka ha sido su primer hogar en Noruega, pero ahora ella e Ingrid van a compartir un piso más grande en Tøyen. Han firmado el contrato y hoy viene la furgoneta de mudanza a las nueve.' },
+          { no: 'Kvelden før har Lucía og Mari pakket kassene. Det er utrolig hvor mye man samler i løpet av ett år. Lucía finner den første kaffekoppen sin, en vinterjakke og kort fra familien. Hun blir sittende lenge og ser på tingene før hun legger dem i esken.', es: 'La noche anterior, Lucía y Mari han preparado las cajas. Es increíble cuánto se acumula en un año. Lucía encuentra su primera taza de café, una chaqueta de invierno y tarjetas de su familia. Se queda un rato mirando las cosas antes de guardarlas en la caja.' },
+          { no: 'Klokka ni står flyttebilen utenfor. Ingrid har laget en plan, men planen holder ikke lenge. Sofaen er for bred for trappen, og den blir stående fast mellom andre og tredje etasje. Heldigvis kommer naboene ut for å hjelpe. Til slutt blir sofaen båret opp gjennom vinduet i stedet.', es: 'A las nueve, la furgoneta está fuera. Ingrid ha hecho un plan, pero el plan no dura mucho. El sofá es demasiado ancho para la escalera y se queda atascado entre el segundo y el tercer piso. Por suerte, los vecinos salen a ayudar. Al final, el sofá sube por la ventana.' },
+          { no: 'Etter at de har båret inn de siste eskene, begynner de å pakke ut. Eskene er merket med «kjøkken», «klær» og «bøker», men halvparten ender opp i feil rom. Ingrid lager en enkel lunsj, og de spiser på gulvet fordi bordet fortsatt står i gangen. Likevel føles den nye leiligheten allerede som et hjem.', es: 'Después de subir las últimas cajas, empiezan a desempaquetar. Las cajas están marcadas con «cocina», «ropa» y «libros», pero la mitad acaba en la habitación equivocada. Ingrid prepara un almuerzo sencillo y comen en el suelo porque la mesa sigue en el pasillo. Aun así, el nuevo piso ya se siente como un hogar.' },
+          { no: 'Om ettermiddagen går Lucía tilbake til den gamle leiligheten for å levere nøkkelen. Rommene er tomme, og lyden av fotsporene hennes høres mot veggene. Bjørn, utleieren, tar imot nøkkelen og sier at hun er velkommen tilbake når som helst. Lucía takker, men denne gangen er det ikke trist å gå.', es: 'Por la tarde, Lucía vuelve al viejo piso para devolver la llave. Las habitaciones están vacías y el sonido de sus pasos resuena en las paredes. Bjørn, el casero, recibe la llave y le dice que puede volver cuando quiera. Lucía le da las gracias, pero esta vez no le da tristeza irse.' },
+          { no: 'Om kvelden kommer Mari og noen venner på besøk. De sitter på gulvet, spiser pizza og hører på musikk. Lucía ringer familien for å vise dem det nye kjøkkenet. Moren sier at det ser lyst og fint ut, og Pablo spør om han kan komme tilbake snart. Lucía ler og sier ja.', es: 'Por la noche vienen Mari y algunos amigos. Se sientan en el suelo, comen pizza y escuchan música. Lucía llama a su familia para enseñarles la nueva cocina. Su madre dice que se ve luminosa y bonita, y Pablo pregunta si puede volver pronto. Lucía se ríe y dice que sí.' },
+          { no: 'Sent på kvelden står Lucía og Ingrid på balkongen og ser ut over Tøyen. Byen lyser under dem, og luften lukter regn. Lucía tenker på den første dagen i Oslo, da hun følte seg helt alene. Nå har hun jobb, venner og et hjem hun har valgt selv. «Jeg bor her faktisk,» sier hun stille. Ingrid smiler og svarer: «Ja, nå bor du her.»', es: 'Ya tarde, Lucía e Ingrid están en el balcón mirando Tøyen. La ciudad brilla bajo ellas y el aire huele a lluvia. Lucía piensa en su primer día en Oslo, cuando se sintió completamente sola. Ahora tiene trabajo, amigos y un hogar que ha elegido ella misma. «De verdad que vivo aquí», dice en voz baja. Ingrid sonríe y responde: «Sí, ahora vives aquí».' }
+        ],
+        vocab: [
+          { no: 'flytte', es: 'mudarse', forms: 'å flytte · flytter · flyttet · har flyttet' },
+          { no: 'flyttebil', es: 'furgoneta de mudanza', forms: 'en flyttebil, flyttebiler' },
+          { no: 'kontrakt', es: 'contrato', forms: 'en kontrakt, kontrakter' },
+          { no: 'eske', es: 'caja', forms: 'en eske, esker' },
+          { no: 'pakke', es: 'empacar', forms: 'å pakke · pakker · pakket · har pakket' },
+          { no: 'pakke ut', es: 'desempaquetar', forms: 'å pakke ut · pakker ut · pakket ut · har pakket ut' },
+          { no: 'sofa', es: 'sofá', forms: 'en sofa, sofaer' },
+          { no: 'trapp', es: 'escalera', forms: 'en trapp, trapper' },
+          { no: 'nabo', es: 'vecino', forms: 'en nabo, naboer' },
+          { no: 'levere', es: 'entregar', forms: 'å levere · leverer · leverte · har levert' },
+          { no: 'etasje', es: 'piso, planta', forms: 'en etasje, etasjer' },
+          { no: 'bred', es: 'ancho', forms: 'bredt · brede' },
+          { no: 'tung', es: 'pesado', forms: 'tungt · tunge' },
+          { no: 'hjem', es: 'hogar', forms: 'et hjem, hjem' },
+          { no: 'minne', es: 'recuerdo', forms: 'et minne, minner' }
+        ],
+        grammar: {
+          title: 'Pasiv: blir + participio',
+          es: 'La pasiva con «blir» se usa cuando lo importante es lo que pasa, no quién lo hace. El verbo «bli» cambia de tiempo y el verbo principal va en participio: Sofaen blir båret opp trappa. Con «ble» se expresa el pasado y con «har blitt» el perfecto: Leiligheten har blitt et hjem. El agente se introduce con «av»: Huset blir pusset opp av naboene.',
+          examples: [
+            { no: 'Sofaen blir båret opp trappa.', es: 'El sofá es subido por la escalera.' },
+            { no: 'Kassene ble pakket om morgenen.', es: 'Las cajas fueron empaquetadas por la mañana.' },
+            { no: 'Leiligheten har blitt et hjem.', es: 'El piso se ha convertido en un hogar.' }
+          ]
+        },
+        exercises: [
+          {
+            type: 'mcq',
+            prompt: '¿Qué problema tienen con el sofá?',
+            options: ['No cabe en la escalera', 'Es demasiado pequeño', 'Se queda en la furgoneta', 'Lo venden a un vecino'],
+            answer: 0,
+            explain: 'El sofá es demasiado ancho y se queda atascado en la escalera.'
+          },
+          {
+            type: 'gap',
+            prompt: 'Completa con la pasiva:',
+            sentence: 'Sofaen ___ båret opp trappa.',
+            answers: ['blir'],
+            bank: ['blir', 'ble', 'har'],
+            es: 'El sofá es subido por la escalera.',
+            explain: '«Blir» + participio forma la pasiva en presente.'
+          },
+          {
+            type: 'order',
+            prompt: 'Ordena la frase:',
+            words: ['Kassene', 'ble', 'pakket', 'om', 'morgenen.'],
+            es: 'Las cajas fueron empaquetadas por la mañana.',
+            explain: '«Ble» + participio expresa la pasiva en pasado.'
+          },
+          {
+            type: 'listen',
+            audio: 'Leiligheten har blitt et hjem.',
+            es: 'El piso se ha convertido en un hogar.',
+            explain: '«Har blitt» + participio es el perfecto de la pasiva.'
+          },
+          {
+            type: 'match',
+            prompt: 'Empareja el vocabulario del capítulo:',
+            pairs: [
+              { a: 'flyttebil', b: 'furgoneta de mudanza' },
+              { a: 'eske', b: 'caja' },
+              { a: 'trapp', b: 'escalera' },
+              { a: 'nabo', b: 'vecino' },
+              { a: 'hjem', b: 'hogar' }
+            ],
+            explain: 'Cinco palabras clave del séptimo capítulo.'
+          }
+        ]
+      },
       { id: '8', num: 8, level: 'B1', emoji: '⚡', title: 'Konflikt på jobben', soon: true },
       { id: '9', num: 9, level: 'B2', emoji: '☀️', title: 'Sommer i Oslo', soon: true },
       { id: '10', num: 10, level: 'B2', emoji: '🤔', title: 'Et valg', soon: true },

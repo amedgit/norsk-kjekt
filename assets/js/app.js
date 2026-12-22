@@ -7414,7 +7414,7 @@
       icon: '🌍', eyebrow: 'Inmersión', title: 'Lee, escucha y disfruta',
       intro: 'Contenido real para acostumbrar el oído y ver el noruego en contexto.',
       cards: [
-        ['#/historien', '📖', 'Historia: Lucía i Oslo', '6 capítulos con audio y ejercicios.', '6 capítulos'],
+        ['#/historien', '📖', 'Historia: Lucía i Oslo', '7 capítulos con audio y ejercicios.', '7 capítulos'],
         ['#/robinson', '🏝️', 'Robinson Crusoe', 'La adaptación con escenas 3D.', '5 capítulos'],
         ['#/samtaler', '☕', 'Diálogos', '7 conversaciones cotidianas con audio.', '7 diálogos'],
         ['#/meldinger', '📱', 'Mensajes', 'Chats de WhatsApp con abreviaturas.', '4 grupos'],

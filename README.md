@@ -4,7 +4,7 @@
 
 Portal para practicar noruego **bokmål** (A1–C2): textos cortos, ejercicios
 interactivos, una sección A0, una referencia de gramática A0–B2, 200 verbos
-esenciales, una historia serializada en seis capítulos, Robinson Crusoe
+esenciales, una historia serializada en siete capítulos, Robinson Crusoe
 adaptado, siete conversaciones cotidianas con audio, cuatro grupos de WhatsApp noruego, seis packs de humor,
 tablas de palabras y verbos, una sección de noruego coloquial y **cuatro
 simulacros de examen** estilo Norskprøven. HTML +
@@ -99,7 +99,7 @@ cacheada.
 | Flashcards | Mazos de vocabulario por tema con audio, dos direcciones, repaso espaciado (1/3/7/15/30 días) y progreso. **Kortmodus** añade una baraja inteligente con swipe y tarjetas propias importables |
 | Robinson | «Robinson Crusoe»: adaptación propia del clásico de 1719, cinco capítulos abiertos con escenas 3D, ilustraciones, audio, vocabulario, gramática y 5 ejercicios cada uno |
 | Juegos | **Norsk Sprint**: 9 niveles de 10 preguntas, combo, estrellas, reto diario, sonidos y confeti. **Hukommelse**: parejas de palabras y traducciones, tres niveles, audio y tiempos. **Crucigrama**: vocabulario noruego generado, pistas, comprobación, pista y nuevo puzzle |
-| Historia | «Lucía i Oslo»: 6 capítulos piloto (A2–B1) de la serie de 12, con 7 párrafos cada uno, audio por párrafo y del capítulo completo, traducción plegable, 15 palabras, gramática y 5 ejercicios por capítulo |
+| Historia | «Lucía i Oslo»: 7 capítulos piloto (A2–B1) de la serie de 12, con 7 párrafos cada uno, audio por párrafo y del capítulo completo, traducción plegable, 15 palabras, gramática y 5 ejercicios por capítulo |
 | Kjerneord | Núcleo de 1000 palabras y frases en 10 paquetes de 100; los paquetes 1 a 9 (900 palabras: supervivencia, vida diaria, personas y planes, salud y cuerpo, trabajo y trámites, ciudad y viajes, conectores y matices, opiniones y debate, cultura y sociedad) ya están disponibles con audio, filtros y test |
 | Meldinger | 4 grupos de WhatsApp (A2–B1: vecinos, familia, amigos y trabajo) con 48 mensajes en formato chat, audio por mensaje, traducción, glosario de abreviaturas y truco cultural |
 | Kroppen | Mapa corporal interactivo (34 partes), zoom de mano y pie, constructor de síntomas, 10 frases de consulta, 3 escenarios médicos y 8 ejercicios (A1–B1) |
@@ -610,8 +610,8 @@ largas y cortas, las consonantes y letras mudas, y doce primeras frases.
 
 La historia serializada vive en `stories` dentro de `data.js` y se abre en
 `#/historien`. El acceso está en el menú superior como **Historia**, además del
-banner de portada, el pie y «Mi progreso». El piloto tiene **6 capítulos**
-abiertos de los **12** previstos; los otros seis aparecen como «próximamente».
+banner de portada, el pie y «Mi progreso». El piloto tiene **7 capítulos**
+abiertos de los **12** previstos; los otros cinco aparecen como «próximamente».
 
 Cada capítulo tiene `id`, `num`, `level`, `emoji`, `title`, `subtitle`, `intro`,
 `place`, `places`, `paragraphs` (`no`, `es`), `vocab` (`no`, `es`, `forms`
