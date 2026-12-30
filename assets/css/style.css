@@ -4201,3 +4201,59 @@ html[data-theme="dark"] .hub-meta { color: #8fe7f2; }
   .dash-grid, .hub-grid { grid-template-columns: 1fr; }
   .dash-head { align-items: flex-start; flex-direction: column; gap: .15rem; }
 }
+
+/* ---------------- temporada navideña / Año Nuevo ---------------- */
+
+.season-banner {
+  position: relative; z-index: 38;
+  color: #fff;
+  background:
+    radial-gradient(circle at 82% 0%, rgba(255, 209, 102, .2), transparent 34%),
+    linear-gradient(90deg, #68101d, #0b3447 48%, #19396a);
+  border-bottom: 1px solid rgba(255, 209, 102, .35);
+}
+.season-banner[hidden] { display: none; }
+.season-banner-inner {
+  display: flex; align-items: center; gap: .7rem;
+  padding: .48rem clamp(1rem, 4vw, 2.5rem);
+  max-width: 1440px; margin: 0 auto;
+}
+.season-banner-icon { font-size: 1.15rem; line-height: 1; flex: 0 0 auto; }
+.season-banner-copy { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; }
+.season-banner-copy b { font-size: .82rem; letter-spacing: .01em; }
+.season-banner-copy small { color: rgba(255, 255, 255, .7); font-size: .7rem; line-height: 1.35; }
+.season-close {
+  border: 1px solid rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .08);
+  color: #fff; width: 1.65rem; height: 1.65rem; border-radius: 999px;
+  font-size: 1rem; line-height: 1; cursor: pointer; flex: 0 0 auto;
+}
+.season-close:hover { background: rgba(255, 255, 255, .18); }
+.season-snow { position: fixed; inset: 0; pointer-events: none; z-index: 35; overflow: hidden; }
+.season-snow i {
+  position: absolute; top: -14px; left: var(--x);
+  width: var(--size); height: var(--size); border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, rgba(255, 255, 255, .65));
+  box-shadow: 0 0 4px rgba(255, 255, 255, .65), 0 0 2px rgba(56, 120, 180, .45);
+  opacity: .85;
+  animation: seasonFall var(--d) linear infinite;
+  animation-delay: var(--delay);
+}
+@keyframes seasonFall {
+  0% { transform: translate3d(0, -10px, 0) rotate(0deg); }
+  100% { transform: translate3d(var(--drift), 110vh, 0) rotate(360deg); opacity: .1; }
+}
+html.season-winter .topbar { border-bottom-color: rgba(224, 164, 58, .45); }
+html.season-winter .hero-v2,
+html.season-winter .dash-hero,
+html.season-winter .hub-hero,
+html.season-winter .frases-hero {
+  box-shadow: 0 0 0 1px rgba(255, 209, 102, .22), 0 26px 60px -36px rgba(6, 20, 38, .8);
+}
+@media (max-width: 640px) {
+  .season-banner-inner { padding: .42rem 1rem; gap: .5rem; }
+  .season-banner-copy b { font-size: .75rem; }
+  .season-banner-copy small { font-size: .66rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .season-snow { display: none; }
+}
